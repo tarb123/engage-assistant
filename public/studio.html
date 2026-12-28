@@ -1024,6 +1024,29 @@ body.navmini .sidefoot{display:none}
   .how .hi{background:#2e3a4c!important}
   html body #v-ai .btn.ghost{background:#2c3541!important;border-color:#404b59!important}
 }
+
+/* Everything a bit smaller */
+main{zoom:.86}
+@supports not (zoom:1){main{font-size:12px}}
+/* Dark mode: icons visible, no bright boxes */
+@media (prefers-color-scheme:dark){
+  main i.fi,main .fi::before,.goal .e,.sty .e,.ibx,.ibx i,#indChange,.idea .ar,.dl-ic,.dd-tags summary i,#queueBtn,#fAdd,#nowBtn,#fNow{color:#e6edf3!important}
+  .ibx{--c:#e6edf3!important}
+  .goal .e .fi,.sty .e .fi,.goal svg,.sty svg{color:#e6edf3!important;stroke:currentColor}
+  #wzNext{background:#e6edf3!important;border-color:#e6edf3!important;color:#1b2028!important}
+  .goal{background:#262e38!important;border-color:#3a4451!important}
+  .goal.on,.goal[aria-pressed="true"]{background:#24345a!important;border-color:#5b8def!important}
+  .goal b{color:#f1f4f7!important}.goal small{color:#b6c1cd!important}
+  .ap-stats>div{background:#262e38!important;border-color:#3a4451!important}
+  .ap-stats small{color:#b6c1cd!important}.ap-stats b{color:#8db4ff!important}
+  .ap-warn{background:#3a2f17!important;color:#fcd38d!important}
+  .ap-times>div{background:#262e38!important;border-color:#3a4451!important}
+  .ap-times .me{background:#24345a!important;border-color:#5b8def!important}.ap-times .me b{color:#cfe0ff!important}
+  .ap-times small{color:#b6c1cd!important}
+  .rvc-tag{background:#24345a!important;color:#cfe0ff!important}
+  .tp-ic{background:#2e3a4c!important}.tp-ic svg{stroke:#8db4ff!important}
+  .notice,.notice.warn{border-color:#3b5277!important}
+}
 </style>
 </head>
 <body>

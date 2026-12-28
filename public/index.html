@@ -1527,6 +1527,10 @@ html body .cm-row.open{background:transparent!important}
 html body .cm-rows:has(> .cm-row.open){overflow:visible!important}
 html body .cm-more{padding:4px 0 8px!important}
 html body .cm-rows:not(:has(> .cm-row.open:only-child)) .cm-more{padding:4px 12px 10px!important}
+
+/* no big white panel behind lists */
+html body .cm-wrap,html[data-theme] body .cm-wrap{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0 0!important}
+@media (prefers-color-scheme:dark){html body .cm-wrap{background:transparent!important;border:0!important}}
 </style>
 </head>
 <body>

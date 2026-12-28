@@ -1447,6 +1447,19 @@ html body .cm-more{display:grid!important;grid-template-columns:minmax(0,600px) 
 :root[data-theme=dark] .cm-note label{color:#f3d98a!important}
 :root[data-theme=dark] .cm-note textarea{color:#f7ecc8!important;background:transparent!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cm-info{background:#262e38;border-color:#3a4451}:root:not([data-theme=light]) .cm-note{background:#3a3420;border-color:#5a4f2a}:root:not([data-theme=light]) .cm-note label{color:#f3d98a!important}:root:not([data-theme=light]) .cm-note textarea{color:#f7ecc8!important;background:transparent!important}}
+
+/* Expanded row: smaller */
+html body .cm-more{grid-template-columns:minmax(0,480px) minmax(200px,260px)!important;gap:14px!important;padding:8px 14px 12px!important}
+.cm-card .card.pc{margin-top:16px!important;font-size:13px}
+.cm-card .card.pc .embed{height:300px!important}
+.cm-side{margin-top:16px;top:80px}
+.cm-note{padding:9px 11px!important;border-radius:10px!important}
+.cm-note label{font-size:11.5px!important;margin-bottom:5px!important}
+.cm-note textarea{font-size:12.5px!important;min-height:44px!important}
+
+.cm-card .pc-id{display:none!important}
+.cm-card .pc-top{display:none!important}
+.cm-card .card.pc{padding-top:16px!important}
 </style>
 </head>
 <body>
@@ -1898,11 +1911,6 @@ function cmRow(p, tabArg) {
     ${open ? `<div class="cm-more">
       <div class="cm-card">${card(p)}</div>
       <aside class="cm-side">
-        <div class="cm-info">
-          <div><small>Match</small><b class="cm-sc">${p.score}%</b></div>
-          ${(p.loc || p.location) ? `<div><small>Location</small><b>${esc(p.loc || p.location)}</b></div>` : ''}
-          ${date ? `<div><small>Found</small><b>${esc(date)}</b></div>` : ''}
-        </div>
         <div class="cm-note"><label for="cmN-${p.id}"><i class="fi fi-rr-note"></i> Private note</label><textarea id="cmN-${p.id}" data-cmnote="${p.id}" rows="3" placeholder="Only you can see this">${esc(CM.note[p.id] || '')}</textarea></div>
       </aside>
     </div>` : ''}

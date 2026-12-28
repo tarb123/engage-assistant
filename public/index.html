@@ -1494,6 +1494,18 @@ html body #list .card.pc::before,html body #list .card.pc::after{display:none!im
 html body #list .card.pc>.icons{top:0!important;right:0!important}
 html body #list .card.pc .pc-top{padding:0!important;margin-bottom:8px!important}
 html body #list .card.pc .embed{border-radius:10px!important}
+
+/* Cards view: move up, icons in the name row */
+html body #list .card.pc{padding-top:0!important;margin-top:0!important}
+html body #list .card.pc>.icons{position:relative!important;top:auto!important;right:auto!important;align-self:flex-end;margin:0 0 -32px auto!important;width:max-content!important;display:inline-flex!important;z-index:2}
+html body #list .card.pc .pc-top{display:block!important;padding-right:0!important;min-height:0}
+html body #list .card.pc .pc-id{display:block!important;max-width:calc(100% - 175px)}
+html body #list .card.pc{display:flex!important;flex-direction:column}
+html body #list .card.pc .pc-top .pc-st{display:inline-block;margin-top:6px}
+html body #list .card.pc .embed,html body #list .card.pc .pc-top+*{clear:both}
+html body #list{margin-top:6px!important;padding-top:0!important}
+html body #list .grid,html body #list .cards{margin-top:0!important;padding-top:6px!important;row-gap:22px!important}
+html body .cm-card .card.pc{padding-top:38px!important}
 </style>
 </head>
 <body>

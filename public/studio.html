@@ -1097,6 +1097,18 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
 .ed-sec b{font-size:13px;font-weight:600}
 .ed-sec small,#rb .rb-h{font-size:11px!important;font-weight:500}
 .tpl-gal b,.tpl-gal .nm,.tpl-gal figcaption{font-size:11.5px!important;font-weight:600!important}
+
+/* Picture tabs */
+.pt-tabs{display:flex;align-items:center;gap:4px;margin:10px 0 12px;padding:4px;background:var(--soft);border:1px solid var(--line2);border-radius:10px}
+.pt-tab{border:0;background:none;padding:7px 14px;border-radius:7px;font-size:12.5px!important;font-weight:600!important;color:var(--mute);cursor:pointer}
+.pt-tab:hover{color:var(--ink)}
+.pt-tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pt-tabs #dzReset{margin-left:auto!important;font-size:12px!important;font-weight:600;color:var(--mute)!important;background:none!important;border:0!important;padding:6px 10px}
+.pt-tabs #dzReset:hover{color:var(--ink)!important}
+.pt-pane[hidden]{display:none!important}
+.pt-pane>label.f.ed-sub:first-child{margin-top:0!important}
+#rb .rb-h{display:none!important}
+@media (prefers-color-scheme:dark){.pt-tabs{background:#1d232b;border-color:#2e3640}.pt-tab.on{background:#2c3541;color:#f1f4f7}}
 </style>
 </head>
 <body>
@@ -1188,13 +1200,15 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
             <div class="checks" id="checks"></div>
           </div>
           <div class="card">
-            <div class="step"><span class="n">6</span><h2>Picture</h2><small>Posts with a picture get noticed more</small></div>
-            <div class="ed-sec"><span class="ed-n">A</span><b>Choose a look</b><small>Pick a style or a template</small></div>
+            <div class="step"><span class="n">6</span><h2>Picture</h2></div>
+            <div class="pt-tabs" role="tablist"><button type="button" class="pt-tab on" data-pt="look" role="tab">Choose a look</button><button type="button" class="pt-tab" data-pt="cust" role="tab">Customize</button><button type="button" class="pt-tab" data-pt="text" role="tab">Text &amp; shape</button><button class="lnk" id="dzReset" type="button">↺ Reset</button></div>
+            <div class="pt-pane" data-pane="look">
             <label class="f ed-sub">Simple styles</label>
             <div class="styles" id="styles"></div>
-            <label class="f ed-sub">Templates <span>· best one picked for you</span></label>
+            <label class="f ed-sub">Templates</label>
             <div class="tpl-gal" id="tplGal"></div>
-            <div class="ed-sec"><span class="ed-n">B</span><b>Customize</b><small>Fonts, colours and extras</small><button class="lnk" id="dzReset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="pt-pane" data-pane="cust">
             <div class="rb" id="rb">
                 <div class="rb-row"><span class="rb-l">Heading</span><div class="rb-ctl">
                   <div class="dd"><button class="dd-b fontb" id="hFontB" type="button" title="Heading font"></button></div>
@@ -1224,19 +1238,19 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
                   <button class="dd-b" id="addTxt" type="button">＋ Text</button>
                   <button class="dd-b" id="addNum" type="button">＋ Number</button>
                   <div class="dd"><button class="dd-b" id="addIco" type="button">＋ Icon<span class="cv">▾</span></button></div>
-                  <small class="rb-h">Drag them on the picture to move</small></div>
+                  </div>
                 </div>
                 <div id="els"></div>
               </div>
+            </div>
 
-            <div class="design" id="design">
-              <div class="ed-sec"><span class="ed-n">C</span><b>Text &amp; shape</b><small>What the picture says</small></div>
+            <div class="pt-pane" data-pane="text"><div class="design" id="design">
               <label class="f" for="headline">Words on the picture</label>
               <input class="t" id="headline" maxlength="90">
               <label class="f" for="sub" id="subLbl">Small line</label>
               <input class="t" id="sub" maxlength="90">
               <div id="keepRow" class="keep-row" hidden>
-                <div class="keep-tip">Type your heading above and it goes on your picture. Leave it empty to keep the picture as it is.</div>
+                
                 <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
                   <span class="f" style="margin:0">Place it</span>
                   <div class="chips dt-seg" id="kPos" style="width:auto"><button class="chip" type="button" data-p="top">Top</button><button class="chip" type="button" data-p="center">Middle</button><button class="chip" type="button" data-p="bottom">Bottom</button></div>
@@ -1246,7 +1260,7 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
               </div>
               <div id="photoRow" hidden><label class="f" for="photo">Your photo</label><input type="file" id="photo" accept="image/*"></div>
               <label class="f">Shape</label><div class="chips" id="shape"></div>
-            </div>
+            </div></div>
           </div>
           <div class="card">
             <div class="step"><span class="n">7</span><h2>Preview</h2><small>How it looks on LinkedIn</small></div>
@@ -2668,6 +2682,12 @@ paintKpos();
 })();
 // click a shortened post to read it all
 document.addEventListener('click', (e) => { const p = e.target.closest('.pv.clamp'); if (p) p.classList.toggle('open'); });
+</script>
+<script>
+(function(){var tabs=document.querySelectorAll('.pt-tab'),panes=document.querySelectorAll('.pt-pane');
+function go(k){tabs.forEach(function(t){var on=t.dataset.pt===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});panes.forEach(function(p){p.hidden=p.dataset.pane!==k});try{localStorage.setItem('ea-pt',k)}catch(e){}}
+tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.pt)})});
+var k='look';try{k=localStorage.getItem('ea-pt')||'look'}catch(e){}go(k);})();
 </script>
 </body>
 </html>

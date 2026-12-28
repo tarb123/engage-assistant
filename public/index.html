@@ -1121,6 +1121,85 @@ body[data-view="home"] .gd{font-family:Inter,system-ui,sans-serif;position:relat
 .gd .an-note{font-size:12.5px!important}
 .gd .an-grid{gap:12px!important;margin-top:12px!important;align-items:start}
 [data-theme=dark] .gd .an-card:not(.an-latest){background:#141a24!important;border-color:#252d3a!important}
+
+/* ===================== Mobile ===================== */
+@media (max-width:700px){
+  header{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"logo title find studio more" "tabs tabs tabs tabs tabs";align-items:center;gap:8px 8px!important;padding:8px 10px 6px!important;border-radius:14px!important;top:6px!important}
+  header .logo{grid-area:logo;width:34px!important;height:34px!important}
+  header .hdr-title{grid-area:title;min-width:0}
+  header .hdr-title h1{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .hdr-title .sub{display:none!important}
+  header .hdr-find{grid-area:find;width:36px;height:36px;padding:0!important;justify-content:center;font-size:0!important;gap:0!important;border-radius:10px}
+  header .hdr-find img{width:22px;height:22px}
+  header .hdr-link{grid-area:studio;width:36px!important;height:36px!important;padding:0!important;justify-content:center;font-size:0!important;gap:0!important}
+  header .hdr-link svg{width:17px!important;height:17px!important}
+  header .more-wrap{grid-area:more}
+  header .more-btn{width:32px!important;height:36px!important}
+  header #installBtn:not([role]){display:none!important}
+  .hdr-tabs{grid-area:tabs;display:flex!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:2px!important;margin:0 -4px!important;padding:2px 4px 2px!important;justify-content:flex-start!important;scroll-snap-type:x proximity}
+  .hdr-tabs::-webkit-scrollbar{display:none}
+  .hdr-tabs .tab{flex:none!important;height:32px!important;padding:0 11px!important;font-size:13px!important;scroll-snap-align:start;white-space:nowrap}
+  .more-menu{right:-4px}
+  /* page */
+  .wrap{padding:0 10px!important}
+  /* Home */
+  .gd{padding:0 2px 16px!important}
+  .gd-hero{padding:22px 4px 6px!important}
+  .gd-eyebrow{font-size:11px!important;letter-spacing:.04em!important}
+  .gd-hero h1{font-size:34px!important;margin:8px 0!important}
+  .gd-hero p{font-size:14px!important}
+  .gd-hero::before{inset:-80px -30% auto!important;height:320px!important}
+  .gd-nav{gap:6px!important;margin:4px 0 6px!important}
+  .gd-arr{display:none!important}
+  .gd-dots{width:100%;padding:4px!important}
+  .gd-dot{flex:1;justify-content:center;height:38px!important;padding:0 6px!important;font-size:12.5px!important;gap:5px!important;white-space:nowrap}
+  .gd-dot i{font-size:12px}
+  .gd-sh2{flex-direction:column;align-items:flex-start!important;gap:8px!important;padding:10px 0 6px!important;margin:12px 0 10px!important}
+  .gd-big{font-size:26px!important;gap:10px!important}
+  .gd-big .gd-ai{width:38px!important;height:38px!important;font-size:16px!important}
+  .gd-bgtxt{display:none!important}
+  .gd-q{max-width:none!important;align-self:flex-end;margin-top:-4px}
+  .gd-today,.gd .an-kpis{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .gd .gd-t,.gd .an-k{padding:14px!important;border-radius:18px!important}
+  .gd .gd-ic,.gd .an-k .lt-ic{width:38px!important;height:38px!important;font-size:16px!important;border-radius:12px!important}
+  .gd .gd-t b{font-size:32px!important}
+  .gd .gd-t b.gd-sm{font-size:15px!important}
+  .gd .an-k b{font-size:28px!important}
+  .gd .gd-t small,.gd .an-k small{font-size:12px!important;margin-top:4px!important}
+  .gd .gd-t em,.gd .an-k em{font-size:11.5px!important;white-space:normal!important}
+  .gd .an-grid{grid-template-columns:1fr!important}
+  .gd .an-bars{height:100px!important;gap:3px!important}
+  .gd .an-bar small{font-size:9.5px!important}
+  .gd .an-v{font-size:9.5px!important}
+  .gd .an-days span{width:auto!important;flex:1;min-width:38px}
+  .gd .an-hd{margin:-4px 0 6px!important}
+  /* list panels */
+  .cm-wrap{padding:10px 10px 4px!important;border-radius:14px!important}
+  .cm-bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important}
+  .cm-q{grid-column:1/-1}
+  .cm-fs{grid-column:1/-1;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}
+  .cm-fs::-webkit-scrollbar{display:none}
+  .cm-f{flex:none;white-space:nowrap}
+  .cm-view{grid-column:1/-1;justify-self:start;margin:0!important}
+  .cm-wrap .cm-bar>.cm-f{justify-self:start}
+  .cm-find,.cm-wrap .cm-bar>a.cm-find{justify-self:start}
+  .cm-rows{border-radius:12px!important}
+  .cm-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"who tag" "txt txt" "acts acts";gap:4px 10px!important;padding:10px 12px!important}
+  .cm-who{grid-area:who}
+  .cm-txt{grid-area:txt;white-space:nowrap!important;font-size:13px!important}
+  .cm-tag{grid-area:tag;justify-self:end!important;align-self:start;height:24px!important;padding:0 9px!important;font-size:11px!important;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cm-acts{grid-area:acts;justify-content:flex-end!important;gap:2px!important;margin-top:-2px}
+  .cm-ib{width:30px!important;height:30px!important}
+  .cm-mute{display:none}
+  .cm-more{grid-template-columns:1fr!important;padding:4px 10px 12px!important}
+  .cm-who b{font-size:14px!important}
+}
+/* remove the stray circle behind badges (button hover/ripple styles) */
+.cm-tag::before,.cm-tag::after,.cm-ib::before,.cm-ib::after{display:none!important;content:none!important}
+.cm-tag{background-clip:padding-box}
+.more-menu #installBtn{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 10px;border:0;background:none;border-radius:8px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.more-menu #installBtn:hover{background:#eef3fa}
+.more-menu #installBtn i{font-size:15px;line-height:0;width:18px;color:#161a18}
 </style>
 </head>
 <body>
@@ -1169,7 +1248,7 @@ body[data-view="home"] .gd{font-family:Inter,system-ui,sans-serif;position:relat
     <button class="tab" role="tab" data-tab="posts" id="t-posts">My posts</button>
   </div>
     <button class="hdr-find" data-cm="find" type="button" title="Find like-minded posts"><img src="/img/find-matches.png" alt="" width="22" height="22"> Find matches</button>
-    <a class="hdr-link" href="/studio" title="Write and schedule your own posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Post Studio</span></a>
+    <a class="hdr-link" href="/studio" title="Write and schedule your own posts" aria-label="Post Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Post Studio</span></a>
     <a class="ib" href="/guide" target="_blank" rel="noopener" aria-label="How to use Engagement Assistant" title="How to use it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></a>
     <button class="ib" id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="ib" id="theme" aria-label="Switch light or dark mode" title="Light / dark mode"></button>
@@ -2533,11 +2612,10 @@ window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); installEvt = e;
   if (document.getElementById('installBtn')) return;
   const b = document.createElement('button');
-  b.id = 'installBtn'; b.className = 'ib go'; b.style.cssText = 'width:auto;padding:0 12px;font-size:12.5px';
-  b.innerHTML = ICON.check.replace('aria-hidden="true"', 'aria-hidden="true" style="display:none"') + 'Install app';
-  b.title = 'Install as an app'; b.setAttribute('aria-label', 'Install as an app');
-  b.onclick = async () => { installEvt.prompt(); const r = await installEvt.userChoice; if (r.outcome === 'accepted') b.remove(); };
-  document.getElementById('settings').before(b);
+  b.id = 'installBtn'; b.setAttribute('role', 'menuitem');
+  b.innerHTML = '<i class="fi fi-rr-download"></i><span>Install app</span>';
+  b.onclick = async () => { const m = document.getElementById('moreMenu'); if (m) m.hidden = true; installEvt.prompt(); const r = await installEvt.userChoice; if (r.outcome === 'accepted') b.remove(); };
+  const menu = document.getElementById('moreMenu'); if (menu) menu.prepend(b); else document.getElementById('settings').before(b);
 });
 window.addEventListener('appinstalled', () => { const b = document.getElementById('installBtn'); if (b) b.remove(); toast('Installed. Find "Engage" on your home screen.'); });
 if (PROFILE) render(); else openSetup();

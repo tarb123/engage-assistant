@@ -1424,6 +1424,29 @@ html body .tabs .tab[aria-selected=true]{color:#0a66c2!important}
 html body .tabs .tab[aria-selected=true] .n{color:#0a66c2!important;background:none!important}
 html[data-theme=dark] body .tabs .tab[aria-selected=true],html[data-theme=dark] body .tabs .tab[aria-selected=true] .n{color:#7fb2ff!important}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) body .tabs .tab[aria-selected=true],html:not([data-theme=light]) body .tabs .tab[aria-selected=true] .n{color:#7fb2ff!important}}
+
+/* Expanded row: card left, info + note right */
+html body .cm-more{display:grid!important;grid-template-columns:minmax(0,600px) minmax(220px,300px)!important;gap:20px!important;padding:14px 18px 18px!important;align-items:start;justify-content:start}
+.cm-card{min-width:0}
+.cm-card .card.pc{margin:18px 0 0!important;max-width:none!important;width:100%!important}
+.cm-side{position:sticky;top:90px;display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.cm-info{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:18px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.cm-info div{display:flex;flex-direction:column;gap:2px}
+.cm-info small{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.cm-info b{font-size:13px;font-weight:600;color:var(--ink)}
+.cm-info b.cm-sc{color:#16a34a}
+.cm-note{padding:12px 14px;background:#fffbea;border:1px solid #f5e3a3;border-radius:12px}
+.cm-note label{display:flex!important;align-items:center;gap:6px;font-size:12px!important;font-weight:600!important;color:#8a6d1a!important;margin-bottom:8px!important}
+.cm-note label i{line-height:0}
+.cm-note textarea{background:transparent!important;border:0!important;padding:0!important;font-size:13px!important;line-height:1.5;resize:vertical;outline:none;color:#3d3100!important;min-height:60px}
+.cm-note textarea::placeholder{color:#b7a15b}
+.cm-tip{display:none!important}
+@media (max-width:900px){html body .cm-more{grid-template-columns:1fr!important}.cm-side{position:static;margin-top:0}}
+:root[data-theme=dark] .cm-info{background:#262e38;border-color:#3a4451}
+:root[data-theme=dark] .cm-note{background:#3a3420;border-color:#5a4f2a}
+:root[data-theme=dark] .cm-note label{color:#f3d98a!important}
+:root[data-theme=dark] .cm-note textarea{color:#f7ecc8!important;background:transparent!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cm-info{background:#262e38;border-color:#3a4451}:root:not([data-theme=light]) .cm-note{background:#3a3420;border-color:#5a4f2a}:root:not([data-theme=light]) .cm-note label{color:#f3d98a!important}:root:not([data-theme=light]) .cm-note textarea{color:#f7ecc8!important;background:transparent!important}}
 </style>
 </head>
 <body>
@@ -1873,9 +1896,15 @@ function cmRow(p, tabArg) {
       </div>
     </div>
     ${open ? `<div class="cm-more">
-      <div class="cm-note"><label for="cmN-${p.id}">Private note</label><textarea id="cmN-${p.id}" data-cmnote="${p.id}" rows="2" placeholder="Met at the HR event, send CV pack">${esc(CM.note[p.id] || '')}</textarea>
-      ${tab === 'todo' ? '<p class="cm-tip">Edit and send your comment in the card.</p>' : ''}</div>
       <div class="cm-card">${card(p)}</div>
+      <aside class="cm-side">
+        <div class="cm-info">
+          <div><small>Match</small><b class="cm-sc">${p.score}%</b></div>
+          ${(p.loc || p.location) ? `<div><small>Location</small><b>${esc(p.loc || p.location)}</b></div>` : ''}
+          ${date ? `<div><small>Found</small><b>${esc(date)}</b></div>` : ''}
+        </div>
+        <div class="cm-note"><label for="cmN-${p.id}"><i class="fi fi-rr-note"></i> Private note</label><textarea id="cmN-${p.id}" data-cmnote="${p.id}" rows="3" placeholder="Only you can see this">${esc(CM.note[p.id] || '')}</textarea></div>
+      </aside>
     </div>` : ''}
   </div>`;
 }

@@ -1506,6 +1506,11 @@ html body #list .card.pc .embed,html body #list .card.pc .pc-top+*{clear:both}
 html body #list{margin-top:6px!important;padding-top:0!important}
 html body #list .grid,html body #list .cards{margin-top:0!important;padding-top:6px!important;row-gap:22px!important}
 html body .cm-card .card.pc{padding-top:38px!important}
+
+/* Cards view: no name/location row; icons sit on the post's top edge */
+html body #list .card.pc .pc-top{display:none!important}
+html body #list .card.pc{padding-top:16px!important;position:relative!important}
+html body #list .card.pc>.icons{position:absolute!important;top:0!important;right:14px!important;left:auto!important;margin:0!important;align-self:auto}
 </style>
 </head>
 <body>

@@ -1159,6 +1159,35 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
 #nowBtn,#fNow{background:#0a66c2!important;border:0!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(10,102,194,.6)!important}
 #queueBtn i,#fAdd i,#nowBtn i,#fNow i{color:#fff!important}
 #dlBtn{width:46px;height:46px;border-radius:50%!important;padding:0!important;display:inline-grid;place-items:center}
+
+/* --- tabs: Recommended / Add --- */
+.pt-pane[data-pane=rec] .styles{margin:0}
+.pt-add .rb-row{display:block!important;padding:0!important;border:0!important}
+.pt-add .rb-ctl{display:flex;gap:6px;flex-wrap:wrap}
+.pt-add .dd-b{height:32px;border-radius:7px!important;font-size:12px!important;font-weight:600!important;white-space:nowrap}
+.pt-add #els{margin-top:10px}
+@media (prefers-color-scheme:dark){.pt-add .dd-b{background:#2c3541!important;border-color:#3a4451!important;color:#f1f4f7!important}}
+/* --- preview actions: 3-dots menu instead of icon buttons --- */
+.toolbar #queueBtn,.toolbar #nowBtn,.toolbar #dlBtn{display:none!important}
+.pv-more{position:relative;margin-left:auto}
+.pv-more>button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.pv-more>button:hover{border-color:var(--ink2)}
+.pv-menu{position:absolute;right:0;bottom:calc(100% + 6px);min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);padding:5px;z-index:40}
+.pv-menu[hidden]{display:none}
+.pv-menu button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.pv-menu button:hover{background:var(--soft)}
+.pv-menu i{font-size:15px;line-height:0;width:16px}
+@media (prefers-color-scheme:dark){.pv-more>button,.pv-menu{background:#2c3541;border-color:#3a4451;color:#f1f4f7}.pv-menu button{color:#f1f4f7}.pv-menu button:hover{background:#3a4451}}
+/* step 7 buttons back to normal text buttons */
+#fAdd,#fNow{font-size:13px!important;font-weight:600!important;width:auto!important;height:40px!important;padding:0 16px!important;border-radius:9px!important;display:inline-flex!important;gap:7px!important}
+#fAdd::after,#fNow::after{display:none!important}
+#fAdd i,#fNow i{font-size:16px!important;animation:none!important}
+/* --- wizard nav: no box, no stepper; clear Next button --- */
+.wiz-nav{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important}
+.wiz-nav .mid{visibility:hidden}
+#wzNext,#wzNext.go{background:#0a66c2!important;border-color:#0a66c2!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(10,102,194,.8)!important}
+#wzNext:hover{background:#0958a8!important}
+#wzNext *{color:#fff!important}
 </style>
 </head>
 <body>
@@ -1251,11 +1280,11 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
           </div>
           <div class="card">
             <div class="step"><span class="n">6</span><h2>Picture</h2></div>
-            <div class="pt-tabs" role="tablist"><button type="button" class="pt-tab on" data-pt="look" role="tab">Choose a look</button><button type="button" class="pt-tab" data-pt="cust" role="tab">Customize</button><button type="button" class="pt-tab" data-pt="text" role="tab">Text &amp; shape</button><button class="lnk" id="dzReset" type="button">↺ Reset</button></div>
-            <div class="pt-pane" data-pane="look">
-            <label class="f ed-sub">Simple styles</label>
+            <div class="pt-tabs" role="tablist"><button type="button" class="pt-tab on" data-pt="look" role="tab">Templates</button><button type="button" class="pt-tab" data-pt="rec" role="tab">Recommended</button><button type="button" class="pt-tab" data-pt="cust" role="tab">Customize</button><button type="button" class="pt-tab" data-pt="text" role="tab">Text &amp; shape</button><button type="button" class="pt-tab" data-pt="add" role="tab">Add</button><button class="lnk" id="dzReset" type="button">↺ Reset</button></div>
+            <div class="pt-pane" data-pane="rec">
             <div class="styles" id="styles"></div>
-            <label class="f ed-sub">Templates</label>
+            </div>
+            <div class="pt-pane" data-pane="look">
             <div class="tpl-gal" id="tplGal"></div>
             </div>
             <div class="pt-pane" data-pane="cust">
@@ -1284,15 +1313,16 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
                   <input class="t rb-in" id="fName" maxlength="40" placeholder="Name">
                   <input class="t rb-in wide" id="fLine" maxlength="60" placeholder="Line under your name"></div>
                 </div>
-                <div class="rb-row"><span class="rb-l">Add</span><div class="rb-ctl">
+              </div>
+            </div>
+            <div class="pt-pane" data-pane="add"><div class="pt-add">
+                <div class="rb-row"><div class="rb-ctl">
                   <button class="dd-b" id="addTxt" type="button">＋ Text</button>
                   <button class="dd-b" id="addNum" type="button">＋ Number</button>
                   <div class="dd"><button class="dd-b" id="addIco" type="button">＋ Icon<span class="cv">▾</span></button></div>
                   </div>
                 </div>
-                <div id="els"></div>
-              </div>
-            </div>
+              <div id="els"></div></div></div>
 
             <div class="pt-pane" data-pane="text"><div class="design" id="design">
               <label class="f" for="headline">Words on the picture</label>
@@ -2742,6 +2772,19 @@ var k='look';try{k=localStorage.getItem('ea-pt')||'look'}catch(e){}go(k);})();
 <script>
 (function(){function t(){['queueBtn','nowBtn','fAdd','fNow'].forEach(function(id){var b=document.getElementById(id);if(!b)return;var x=b.textContent.trim();if(x&&b.title!==x){b.title=x;b.setAttribute('aria-label',x)}})}
 t();new MutationObserver(t).observe(document.body,{childList:true,subtree:true,characterData:true});})();
+</script>
+<script>
+(function(){var q=document.getElementById('queueBtn');if(!q)return;var bar=q.parentNode;
+var w=document.createElement('div');w.className='pv-more';
+w.innerHTML='<button type="button" aria-label="More actions" title="More actions" aria-haspopup="menu">&#8943;</button><div class="pv-menu" role="menu" hidden></div>';
+bar.appendChild(w);var btn=w.firstChild,menu=w.lastChild;
+function build(){var items=[['queueBtn','fi-rs-daily-calendar'],['nowBtn','fi-rr-paper-plane-launch'],['dlBtn','fi-rr-arrow-small-down']];
+menu.innerHTML='';items.forEach(function(it){var b=document.getElementById(it[0]);if(!b||b.hidden||b.disabled)return;var lbl=b.textContent.trim()||b.title||'Download picture';
+var m=document.createElement('button');m.type='button';m.setAttribute('role','menuitem');m.innerHTML='<i class="fi '+it[1]+'" aria-hidden="true"></i><span></span>';m.lastChild.textContent=lbl;
+m.onclick=function(){menu.hidden=true;b.click()};menu.appendChild(m)})}
+btn.onclick=function(e){e.stopPropagation();if(menu.hidden)build();menu.hidden=!menu.hidden};
+document.addEventListener('click',function(e){if(!w.contains(e.target))menu.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')menu.hidden=true});})();
 </script>
 </body>
 </html>

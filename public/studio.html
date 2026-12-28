@@ -932,6 +932,56 @@ body.navmini .sidefoot{display:none}
 .dd-tags summary i{color:#161a18;line-height:0;transition:transform .2s}
 .dd-tags[open] summary{border-color:#0a66c2}.dd-tags[open] summary i{transform:rotate(180deg)}
 .dd-tags #tags{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--line)!important;border-radius:10px!important;padding:8px!important;box-shadow:0 12px 30px -12px rgba(16,24,40,.3)}
+
+/* AI writer page: more compact */
+#v-ai .top h1{font-size:22px!important}
+#v-ai .top p{font-size:13px!important;margin-top:2px!important}
+#v-ai .ai-grid{gap:12px!important}
+#v-ai .card{padding:14px 16px!important}
+#v-ai .ai-state{font-size:15px!important}
+#v-ai .hint{font-size:12.5px!important}
+#v-ai .ai-run{font-size:12px!important;padding:5px 9px!important}
+#v-ai .ai-wait{font-size:12.5px!important;padding:7px 10px!important;margin-top:10px!important}
+#v-ai .ai-wait .btn{height:30px!important;padding:0 12px!important;font-size:12.5px!important}
+#v-ai .step{margin-bottom:8px!important}
+#v-ai .step h2{font-size:14.5px!important}
+#v-ai .step small{font-size:12px!important}
+#v-ai .how li{grid-template-columns:30px 1fr!important;gap:10px!important;padding:6px 0!important}
+#v-ai .how li:not(:last-child):after{left:14px!important;top:38px!important}
+#v-ai .how .hi{width:30px!important;height:30px!important;font-size:14px!important;border-radius:8px!important}
+#v-ai .how b{font-size:13px!important}
+#v-ai .how small{font-size:12px!important;line-height:1.45!important}
+#v-ai label.f{font-size:12.5px!important;margin:10px 0 4px!important}
+#v-ai input.t,#v-ai textarea.t{font-size:13px!important;padding:8px 11px!important;min-height:0!important}
+#v-ai input.t{height:36px!important}
+#v-ai textarea.t{height:64px!important}
+#v-ai .ai-check{font-size:13px!important;margin:10px 0 2px!important}
+#v-ai .notice{font-size:12.5px!important;padding:8px 11px!important;margin-top:10px!important}
+#v-ai .toolbar .btn{height:34px!important;font-size:13px!important}
+/* Dark mode: readable AI writer + shared pieces */
+@media (prefers-color-scheme:dark){
+  .btn.green,.btn.green:hover{color:#04201c!important}
+  .ai-wait{background:#132235!important;color:#cfe0ff!important;border:1px solid #244066!important}
+  .ai-wait b{color:#fff!important}
+  .ai-run.ok{background:#10291c!important;color:#86efac!important}
+  .ai-run.bad{background:#2d2210!important;color:#fcd38d!important}
+  .ai-run.mute{background:#1b2120!important;color:#b9c3cf!important}
+  .notice.info{background:#132235!important;color:#cfe0ff!important;border-color:#244066!important}
+  .notice.warn{background:#2d2210!important;color:#fcd38d!important}
+  .how .hi{background:#1c2a3d!important}
+  .how b{color:#eef2f6!important}
+  .how small,#v-ai .hint,.ai-check small,#v-ai .top p,#v-ai .step small{color:#b6c1cd!important}
+  .how a,#v-ai a,#v-settings a,#v-tips a{color:#8db4ff!important}
+  .ai-state.on{color:#4ade80!important}
+  #v-ai input.t,#v-ai textarea.t{background:#0f1413!important;border-color:#2c3532!important;color:#f0f4f8!important}
+  #v-ai input.t::placeholder,#v-ai textarea.t::placeholder{color:#7f8b98!important}
+  #v-ai label.f{color:#dde4ea!important}#v-ai label.f span{color:#9aa6b2!important}
+  .ai-check{color:#e6edf3!important}
+}
+@media (prefers-color-scheme:dark){
+  html body #v-ai .notice.info,html body .notice.info{background:#132235!important;color:#cfe0ff!important;border:1px solid #244066!important}
+  html body #v-ai .btn.ghost{background:#1b2330!important;border-color:#2c3a4d!important;color:#e6edf3!important}
+}
 </style>
 </head>
 <body>

@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a4fbf; color: #fff; font-family: Inter, sans-serif; }
+    .s1-bubble { position: absolute; left: 330px; top: 1060px; width: 1150px; height: 1150px; opacity: 0.1; }
+    .s1-stage { position: absolute; inset: 0; }
+    .s1-a { position: absolute; left: 120px; top: 350px; font-family: 'Archivo Black', sans-serif; font-size: 200px; line-height: 0.92; letter-spacing: -0.03em; }
+    .s1-b { position: absolute; left: 124px; top: 770px; font-family: 'Archivo Black', sans-serif; font-size: 112px; line-height: 1.02; letter-spacing: -0.02em; }
+    .s1-b .w { display: inline-block; opacity: 0; }
+    .s1-b .acc { color: #5eead4; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <svg class="s1-bubble" id="s1-bubble" viewBox="0 0 512 512" data-layout-ignore><path fill="#fff" d="M138 72h238a50 50 0 0 1 50 50v144a50 50 0 0 1-50 50H222l-82 80 10-80h-12a50 50 0 0 1-50-50V122a50 50 0 0 1 50-50z"/></svg>
+    <div class="s1-stage" id="s1-stage">
+      <div class="s1-a" id="s1-a">Get<br>seen</div>
+      <div class="s1-b" id="s1-b"><span class="w">by</span> <span class="w">the</span><br><span class="w acc">right</span><br><span class="w">people</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1-bubble", { rotation: -4 }, { rotation: 4, duration: 3, ease: "none" }, 0);
+      tl.fromTo("#s1-a", { scale: 1.08, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+      document.querySelectorAll("#s1-b .w").forEach(function (w, i) {
+        tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, 0.5 + i * 0.25);
+      });
+      tl.fromTo("#s1-b .acc", { scale: 1.18, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.35, ease: "expo.out" }, 1.0);
+      tl.fromTo("#s1-stage", { y: 0, opacity: 1, filter: "blur(0px)" }, { y: -620, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, 2.7);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

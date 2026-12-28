@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Engagement Assistant</title>
+<meta name="description" content="Find like-minded people on LinkedIn in your country, get a short comment suggestion, and post your own content on a schedule. Works in every browser.">
+<meta name="theme-color" content="#1a4fbf">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<!-- Link preview in WhatsApp and other apps -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to use Engagement Assistant">
+<meta property="og:description" content="Comment on the right LinkedIn posts and schedule your own posts. Works in every browser, set up in 2 minutes.">
+<meta property="og:image" content="https://engage-assistant-tarb.vercel.app/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:url" content="https://engage-assistant-tarb.vercel.app/guide">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* colours for older phones and browsers (no light-dark support) */
+:root{color-scheme:light dark;--bg:#f5f7fb;--card:#fff;--ink:#0f172a;--mute:#55627a;--line:#e4e9f0;--brand:#1a4fbf;--brand2:#3b6ff0;--brandbg:#ebf1ff;--soft:#f6f8fd;--ok:#178a4c;--okbg:#e6f6ed;--warn:#9a440f;--warnbg:#fff5e8;--chrome:#1a73e8;--shadow:0 1px 2px rgba(15,23,42,.05);--lift:0 24px 60px -20px rgba(26,79,191,.28)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f16;--card:#141a24;--ink:#eef1f6;--mute:#9aa4b5;--line:#252d3a;--brand:#7ea6ff;--brand2:#3b6ff0;--brandbg:#18233d;--soft:#111827;--ok:#45c27e;--okbg:#11281c;--warn:#f5b26b;--warnbg:#2a1e10;--chrome:#1a73e8;--shadow:0 1px 2px rgba(0,0,0,.4);--lift:0 24px 60px -20px rgba(0,0,0,.7)}}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0b0f16);--card:light-dark(#fff,#141a24);--ink:light-dark(#0f172a,#eef1f6);--mute:light-dark(#55627a,#9aa4b5);--line:light-dark(#e4e9f0,#252d3a);--brand:light-dark(#1a4fbf,#7ea6ff);--brand2:#3b6ff0;--brandbg:light-dark(#ebf1ff,#18233d);--soft:light-dark(#f6f8fd,#111827);--ok:light-dark(#178a4c,#45c27e);--okbg:light-dark(#e6f6ed,#11281c);--warn:light-dark(#9a440f,#f5b26b);--warnbg:light-dark(#fff5e8,#2a1e10);--chrome:#1a73e8;--shadow:light-dark(0 1px 2px rgba(15,23,42,.05),0 1px 2px rgba(0,0,0,.4));--lift:light-dark(0 24px 60px -20px rgba(26,79,191,.28),0 24px 60px -20px rgba(0,0,0,.7))}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--brand)}
+.in{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:72px 0}
+h1{font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h2{font-size:clamp(26px,2.8vw,36px);line-height:1.15;letter-spacing:-.025em;margin:8px 0 10px;font-weight:800}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brand)}
+.lead{color:var(--mute);font-size:clamp(16.5px,1.4vw,19px);margin:0 0 28px;max-width:560px}
+.sub{color:var(--mute);font-size:17px;margin:0;max-width:640px}
+.head{margin-bottom:36px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav .in{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;flex:none}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#1a4fbf,#3b6ff0);display:grid;place-items:center;box-shadow:0 6px 16px rgba(26,79,191,.3)}
+.logo svg{width:18px;height:18px}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14.5px}
+.links a:hover{color:var(--ink)}
+.navbtn{display:inline-flex;align-items:center;white-space:nowrap;flex:none;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none}
+
+/* buttons */
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.green{background:linear-gradient(135deg,#178a4c,#22a862);box-shadow:0 10px 24px -6px rgba(23,138,76,.45)}
+.btn.blue{background:var(--chrome);box-shadow:0 10px 24px -6px rgba(26,115,232,.5);padding-left:9px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.btn .ci{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.btn .ci svg{width:19px;height:19px;color:var(--chrome)}
+.btn svg.ar{width:18px;height:18px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;color:var(--mute);font-size:14.5px;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--ok)}
+
+/* hero */
+.hero{padding:64px 0 80px;position:relative;overflow:hidden;overflow:clip}
+.hero::before{content:"";position:absolute;inset:-200px -10% auto;height:640px;background:radial-gradient(600px 320px at 78% 40%,color-mix(in srgb,var(--brand2) 22%,transparent),transparent 70%),radial-gradient(500px 260px at 12% 20%,color-mix(in srgb,var(--ok) 12%,transparent),transparent 70%);pointer-events:none}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+
+/* app preview */
+.mock{position:relative}
+.win{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--lift);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:12px;font-size:12.5px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 12px;flex:1;max-width:280px}
+.mbody{padding:20px;display:flex;flex-direction:column;gap:14px}
+.person{display:flex;gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#dbe6ff,#b9cdfd);color:#1a4fbf;font-weight:800;display:grid;place-items:center;flex:none}
+.person b{display:block;font-size:15.5px}
+.person small{color:var(--mute);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--brandbg);color:var(--brand)}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.postx{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.said{border-left:3px solid var(--ok);background:var(--okbg);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.mbtns{display:flex;gap:8px}
+.mbtns span{flex:1;text-align:center;font-weight:700;font-size:14px;padding:10px;border-radius:11px;border:1px solid var(--line)}
+.mbtns span.go{flex:2;background:linear-gradient(135deg,#178a4c,#22a862);border-color:transparent;color:#fff}
+.float{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.float i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.float svg{width:18px;height:18px}
+.f1{left:-34px;bottom:-30px}.f1 i{background:var(--okbg);color:var(--ok)}
+.f2{right:-22px;top:-22px}.f2 i{background:var(--brandbg);color:var(--brand)}
+.slide:nth-child(2) .f2 i{background:var(--okbg);color:var(--ok)}
+.float small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--lift)}
+.feat i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--brandbg);color:var(--brand);margin-bottom:16px}
+.feat i svg{width:22px;height:22px}
+.feat b{display:block;font-size:17px;margin-bottom:6px}
+.feat span{color:var(--mute);font-size:15px}
+
+/* how it works */
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:26px}
+.col h3{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+.col h3 em{font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brandbg);color:var(--brand)}
+.col > p{color:var(--mute);font-size:14.5px;margin:0 0 18px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.steps.g li::before{background:var(--ok)}
+.steps.o li::before{background:#7c4ddb}
+.steps b{display:block;font-size:15.5px;line-height:1.4}
+.steps span{color:var(--mute);font-size:14px}
+kbd{font:600 12.5px/1 Inter,system-ui,sans-serif;padding:3px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--card);color:var(--ink)}
+
+/* my posts */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.list{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.list li svg{width:22px;height:22px;flex:none;color:var(--ok);margin-top:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft)}
+.pill.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.lbl{font-weight:700;font-size:13.5px;margin-bottom:8px}
+
+/* browsers */
+.browsers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bcard{border-radius:20px;padding:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.bcard b{font-size:17px}
+.bcard p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.tag.g{background:var(--okbg);color:var(--ok)}.tag.b{background:var(--brandbg);color:var(--brand)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;align-items:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font-size:15.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:500;color:var(--mute);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 18px;color:var(--mute);font-size:15px}
+
+.note{margin-top:28px;border-radius:18px;padding:18px 22px;background:var(--warnbg);font-size:15px}
+.note b{color:var(--warn)}
+
+/* closing */
+.cta{border-radius:28px;padding:56px;background:linear-gradient(135deg,#1a4fbf,#3b6ff0 55%,#1a73e8);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:var(--lift)}
+.cta h2{color:#fff;margin:0 0 6px}
+.cta p{margin:0;opacity:.85;font-size:17px}
+.cta .btn.white{background:#fff;color:#1a4fbf}
+.cta .btn.wa{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.cta .btn.wa svg{width:20px;height:20px}
+footer{padding:36px 0 48px;color:var(--mute);font-size:14px;text-align:center}
+
+
+/* carousel */
+.carousel{display:flex;flex-direction:column;gap:22px}
+.slides{display:grid;touch-action:pan-y}
+.slide{grid-area:1/1;position:relative;opacity:0;transform:translateX(28px) scale(.98);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;visibility:hidden}
+.slide.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.slide.out{transform:translateX(-28px) scale(.98)}
+.slide .win{height:100%}
+.row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.row .av{width:40px;height:40px;font-size:14px}
+.row b{display:block;font-size:14.5px}.row small{color:var(--mute);font-size:12.5px}
+.row.no{opacity:.55}.row.no b{text-decoration:line-through}
+.chip.x{background:var(--warnbg);color:var(--warn)}
+.dots{display:flex;justify-content:center;gap:10px}
+.dots button{display:flex;align-items:center;justify-content:center;gap:0;height:12px;min-width:12px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--mute) 35%,transparent);cursor:pointer;transition:all .35s cubic-bezier(.3,1.3,.5,1);overflow:hidden}
+.dots button span{font:700 12.5px/1 Inter,system-ui,sans-serif;color:#fff;white-space:nowrap;max-width:0;opacity:0;transition:all .35s}
+.dots button[aria-selected=true]{height:30px;padding:0 14px;background:var(--brand);box-shadow:0 6px 16px -4px rgba(26,79,191,.5)}
+.dots button[aria-selected=true] span{max-width:140px;opacity:1}
+.dots button:hover{background:color-mix(in srgb,var(--brand) 60%,transparent)}
+.dots button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 40%,transparent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+
+/* showcase carousel */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:auto}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stats b{display:block;font-size:24px;letter-spacing:-.02em;color:var(--brand)}
+.stats small{color:var(--mute);font-size:13px;font-weight:600}
+.show{padding:56px 0 80px}
+.head.center{text-align:center}
+.big{max-width:980px;margin:0 auto}
+.shot{border-radius:24px;display:flex;flex-direction:column}
+.shot .sbody{flex:1}
+.sbody{padding:26px;display:flex;flex-direction:column;gap:20px;min-height:430px;background:linear-gradient(180deg,var(--card),var(--soft))}
+.stop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fm{background:linear-gradient(135deg,#178a4c,#22a862);color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:0 8px 20px -6px rgba(23,138,76,.5)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.lines{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.lines i{display:block;height:9px;border-radius:5px;background:var(--line)}
+.two{flex-direction:row;gap:28px;align-items:flex-start}
+.side{flex:0 0 220px}
+.col1{flex-direction:column;align-items:flex-start;gap:8px}
+.col1 .pill{font-size:14.5px;padding:9px 16px}
+.checks{flex:1;display:flex;flex-direction:column;gap:10px}
+.crow{display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.crow b{display:block;font-size:15px}.crow small{color:var(--mute);font-size:13px}
+.crow.no{opacity:.5}.crow.no b{text-decoration:line-through}
+.tick{width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}.tick svg{width:16px;height:16px}
+.cross{width:30px;height:30px;border-radius:50%;background:var(--warnbg);color:var(--warn);display:grid;place-items:center;font-weight:800}
+.li{background:#f4f2ee;background:light-dark(#f4f2ee,#0f1319);align-items:center}
+.lipost{width:100%;max-width:600px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.litext{font-size:14.5px}
+.liimg{height:110px;border-radius:10px;background:linear-gradient(135deg,#c9d8f7,#e8d9c7)}
+.liacts{display:flex;justify-content:space-around;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;font-size:13.5px;font-weight:600;color:var(--mute)}
+.liacts .hl{color:#0a66c2}
+.libox{display:flex;gap:10px;align-items:flex-start}
+.av.me{font-size:11px;background:linear-gradient(135deg,#ffe9b3,#ffd56b);color:#8a5a00}
+.field{flex:1;border:2px solid #0a66c2;border-radius:20px;padding:10px 14px;font-size:14px;box-shadow:0 0 0 4px rgba(10,102,194,.12)}
+.caret{display:inline-block;width:2px;height:16px;background:#0a66c2;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.libtn{display:flex;justify-content:flex-end}
+.libtn span{background:#0a66c2;color:#fff;font-weight:700;font-size:14px;padding:7px 18px;border-radius:999px;box-shadow:0 0 0 4px rgba(10,102,194,.2)}
+.banner{max-width:600px;width:100%;background:#0a66c2;color:#fff;font-weight:600;font-size:13.5px;padding:10px 14px;border-radius:12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;flex:1}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:230px}
+.day b{font-size:13px;color:var(--mute)}
+.day.off{background:transparent;border-style:dashed}
+.ev{border-radius:10px;padding:10px;font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--line)}
+.ev small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.ev.done{background:var(--okbg);border-color:transparent}.ev.done small{color:var(--ok)}
+.ev.next{background:var(--brandbg);border-color:var(--brand)}.ev.next small{color:var(--brand)}
+.tabs4{flex-wrap:wrap}
+.tabs4 button{height:auto;min-height:44px;padding:0 18px;background:var(--card);border:1px solid var(--line)}
+.tabs4 button span{max-width:none;opacity:1;color:var(--mute);font-size:14px}
+.tabs4 button[aria-selected=true]{height:auto;padding:0 18px;border-color:var(--brand)}
+.tabs4 button[aria-selected=true] span{color:#fff}
+.tabs4 button:hover{background:var(--brandbg)}
+.tabs4 button[aria-selected=true]:hover{background:var(--brand)}
+@media (max-width:760px){
+  .grid3{grid-template-columns:1fr}.grid3 .pcard:nth-child(n+3){display:none}.stats{grid-template-columns:repeat(2,1fr)}
+  .two{flex-direction:column}.side{flex:none}.col1{flex-direction:row;flex-wrap:wrap}
+  .week{grid-template-columns:repeat(3,1fr)}.day.off{display:none}.day{min-height:150px}
+  .sbody{padding:16px;min-height:0}
+  .tabs4 button{min-height:38px;padding:0 12px}.tabs4 button span{font-size:12.5px}
+}
+
+/* top stepper */
+.intro .narrow{display:none}
+@media (max-width:1020px){.intro .wide{display:none}.intro .narrow{display:inline}}
+.stepper .slide{display:flex;flex-direction:column}
+.stepper .slide .win{height:auto;flex:1}
+.stepper .sbody{min-height:330px;padding:20px;gap:16px}
+.stepper .liimg{height:64px}
+.stepper .day{min-height:170px}
+.stepper .lipost{padding:14px;gap:10px}
+.stepper .cap{margin-bottom:12px}
+.hero{padding:26px 0 56px}
+.hero .in{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:52px;align-items:center;max-width:1320px}
+.intro{text-align:left;margin:0}
+.intro h1{margin:12px 0 18px;font-size:clamp(32px,3.4vw,50px)}
+.intro .lead{margin:0 0 26px}
+.intro .ctas{justify-content:flex-start;flex-direction:column;align-items:flex-start}
+.stepper{max-width:none;margin:0}
+.stepper .cap{margin-top:0}
+.cap{display:flex;align-items:center;gap:14px;margin:0 6px 16px}
+.cap .num{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;flex:none;box-shadow:0 8px 20px -6px rgba(26,79,191,.6)}
+.cap b{display:block;font-size:20px;letter-spacing:-.01em}
+.cap small{color:var(--mute);font-size:15px}
+.nav2{display:flex;align-items:center;justify-content:center;gap:14px}
+.arrowbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);flex:none}
+.arrowbtn:hover{border-color:var(--brand);color:var(--brand)}
+.steps9{gap:8px;flex-wrap:wrap}
+.steps9 button{height:34px;min-width:34px;padding:0;background:var(--card);border:1px solid var(--line);gap:8px}
+.steps9 button em{font-style:normal;font-weight:800;font-size:13px;color:var(--mute);width:32px;text-align:center}
+.steps9 button[aria-selected=true]{height:34px;padding:0 14px 0 0;background:var(--brand);border-color:var(--brand)}
+.steps9 button[aria-selected=true] em{color:#fff}
+.steps9 button[aria-selected=true] span{max-width:220px}
+.sbody.soft{background:#f3f2ef;background:light-dark(#f3f2ef,#0f1319)}
+.center-col{display:grid;place-items:center;flex:1}
+.licard{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--lift)}
+.liword{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.lih{font-weight:700}
+.lilist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mute)}
+.lilist li{display:flex;gap:8px;align-items:center}.lilist svg{width:16px;height:16px;color:var(--ok)}
+.lirow{display:flex;gap:10px;justify-content:flex-end}
+.libtn2{background:#0a66c2;color:#fff;font-weight:700;font-size:14px;padding:8px 20px;border-radius:999px}
+.libtn2.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.lismall{color:var(--mute);font-size:12.5px}
+.qgrid{display:flex;flex-direction:column;gap:14px}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.qnext{display:flex;justify-content:flex-end;margin-top:auto}
+.store{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;flex-wrap:wrap}
+.sticon{display:flex;gap:14px;align-items:center}.sticon b{display:block;font-size:17px}.sticon small{color:var(--mute)}
+.logo.big{width:52px;height:52px;border-radius:14px}.logo.big svg{width:26px;height:26px}
+.addbtn{background:var(--chrome);color:#fff;font-weight:700;padding:10px 22px;border-radius:999px;box-shadow:0 0 0 5px rgba(26,115,232,.18)}
+.popup{align-self:flex-end;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--lift)}
+.popup small{color:var(--mute);font-size:13px}
+.after{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:auto}
+.arrow{color:var(--mute);font-weight:600;font-size:14px}
+.helperon{display:inline-flex;align-items:center;gap:6px;background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}.helperon svg{width:16px;height:16px}
+.dlgwrap{position:relative;flex:1;display:grid;place-items:center}
+.pcard.dim{width:100%;max-width:560px;opacity:.45;filter:blur(1px)}
+.dlg2{position:absolute;width:min(460px,92%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 80px -20px rgba(15,23,42,.45)}
+.dlg2 b{font-size:17px}.dlg2 small{color:var(--mute);font-size:13px}
+.quote{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+.donegrid{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.today2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.big2{font-size:44px;font-weight:800;line-height:1}.big2 small{font-size:14px;font-weight:600;color:var(--mute)}
+.meter2{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.meter2 i{display:block;width:33%;height:100%;background:var(--ok)}
+.dots3{display:flex;gap:8px}.dots3 i{width:28px;height:28px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}.dots3 i.on{background:var(--ok);border-color:var(--ok);color:#fff}.dots3 svg{width:14px;height:14px}
+@media (max-width:760px){
+  .cap b{font-size:17px}.cap small{font-size:13.5px}.cap .num{width:36px;height:36px;font-size:16px}
+  .donegrid{grid-template-columns:1fr}
+  .steps9 button[aria-selected=true] span{max-width:0;opacity:0}.steps9 button[aria-selected=true]{padding:0}
+  .nav2{gap:8px}.arrowbtn{width:38px;height:38px}
+  .popup{align-self:stretch}
+  .center-col,.dlgwrap{place-items:start center}.dlg2{position:relative;margin-top:-40%}
+  .stepper .sbody{min-height:0}
+}
+
+/* step dots: dots only */
+.stepper .steps9{gap:2px;flex-wrap:nowrap}
+.stepper .steps9 button,.stepper .steps9 button[aria-selected=true]{width:24px;min-width:0;height:24px;padding:0;background:transparent;border:0;box-shadow:none;display:grid;place-items:center;cursor:pointer;transition:width .25s}
+.stepper .steps9 button::before{content:"";display:block;width:10px;height:10px;border-radius:999px;background:var(--line);transition:all .25s}
+.stepper .steps9 button:hover::before{background:var(--mute)}
+.stepper .steps9 button[aria-selected=true]{width:38px}
+.stepper .steps9 button[aria-selected=true]::before{width:28px;background:var(--brand)}
+.stepper .steps9 button em,.stepper .steps9 button span{display:none}
+
+@media (max-width:1020px){
+  .hero .in{grid-template-columns:1fr;gap:32px}
+  .intro .ctas{flex-direction:row;flex-wrap:wrap}
+  .hero .in,.split{grid-template-columns:1fr;gap:44px}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .links{display:none}
+  .navbtn{margin-left:auto}
+  .f1{left:-8px}.f2{right:-6px}
+}
+@media (max-width:640px){
+  .in{padding:0 18px}
+  section{padding:52px 0}
+  .hero{padding:36px 0 56px}
+  .feats,.browsers,.faq{grid-template-columns:1fr}
+  .ctas .btn{flex:1 1 100%}
+  .float{display:none}
+  .cta{padding:32px 24px}
+  .cta .btn{flex:1 1 100%}
+  .col{padding:22px}
+}
+</style>
+</head>
+<body>
+<div id="inapp" hidden style="position:sticky;top:0;z-index:999;background:#fff4e5;color:#5a2a05;border-bottom:1px solid #f1c98d;padding:12px 16px;font:600 14.5px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <div style="max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span style="flex:1 1 240px">You opened this inside the <b id="inappName">app</b> browser. Sign-in and LinkedIn may not work here. <span id="inappHow">Open it in your phone's browser.</span></span>
+    <a id="inappOpen" href="#" style="background:#1a4fbf;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap" hidden>Open in Chrome</a>
+    <button id="inappCopy" type="button" style="background:#fff;color:#1a4fbf;border:1px solid #1a4fbf;padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer;white-space:nowrap">Copy link</button>
+  </div>
+</div>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var apps = [['LinkedInApp', 'LinkedIn'], ['FBAN', 'Facebook'], ['FBAV', 'Facebook'], ['FB_IAB', 'Facebook'], ['Instagram', 'Instagram'], ['Snapchat', 'Snapchat'], ['TikTok', 'TikTok'], ['musical_ly', 'TikTok'], ['Line/', 'LINE'], ['Twitter', 'X']];
+  var name = '';
+  for (var i = 0; i < apps.length; i++) if (ua.indexOf(apps[i][0]) > -1) { name = apps[i][1]; break; }
+  if (!name) return;
+  var box = document.getElementById('inapp'); box.hidden = false;
+  document.getElementById('inappName').textContent = name + ' app';
+  var ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
+  document.getElementById('inappHow').textContent = ios ? 'Tap the ... or share button, then "Open in Safari". Or copy the link and paste it into Safari.'
+    : 'Tap Open in Chrome, or the ... menu then "Open in browser".';
+  if (android) {
+    var a = document.getElementById('inappOpen'); a.hidden = false;
+    a.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+  }
+  document.getElementById('inappCopy').addEventListener('click', function () {
+    var b = this, url = location.href, done = function () { b.textContent = 'Copied. Paste it in your browser'; };
+    try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
+    function fallback() { var t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); try { t.setSelectionRange(0, url.length); document.execCommand('copy'); done(); } catch (e) { b.textContent = url; } t.remove(); }
+  });
+})();
+</script>
+
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Engagement Assistant</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#posts">Post Studio</a>
+      <a href="#browsers">Browsers</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <a class="navbtn" href="https://engage-assistant-tarb.vercel.app/">Open app</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <div class="intro">
+      <span class="kicker">LinkedIn, a few minutes a day</span>
+      <h1>Comment on the right posts. Post your own on schedule.</h1>
+      <p class="lead">Every step <span class="wide">on the right</span><span class="narrow">below</span>, one screen at a time. Set up in 2 minutes, then a few minutes a day.</p>
+      <div class="ctas">
+        <a class="btn green" href="https://engage-assistant-tarb.vercel.app/">Open Engagement Assistant <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn blue" href="https://chromewebstore.google.com/detail/fabefihhkkidelinbgkjefnncmbjpfck"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg></span>Add to Chrome</a>
+      </div>
+    </div>
+    <div class="carousel big stepper" role="region" aria-roledescription="carousel" aria-label="Every step, one screen at a time">
+      <div class="slides">
+        <div class="slide on" role="group" aria-roledescription="slide" aria-label="Step 1 of 9: Sign in with LinkedIn">
+          <div class="cap"><span class="num">1</span><div><b>Sign in with LinkedIn</b><small>Open the app and click Connect LinkedIn. Allow on LinkedIn's own page.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>linkedin.com/oauth · Sign in</span></div>
+            <div class="sbody soft">
+              <div class="center-col">
+                <div class="licard">
+                  <div class="liword">Sign in with LinkedIn</div>
+                  <div class="lih">Engagement Assistant would like to:</div>
+                  <ul class="lilist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Use your name and photo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Create posts and comments for you, when you approve them</li></ul>
+                  <div class="lirow"><span class="libtn2 ghost">Cancel</span><span class="libtn2">Allow</span></div>
+                  <small class="lismall">You sign in on LinkedIn's own page. The app never sees your password.</small>
+                </div>
+              </div></div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 2 of 9: Answer 3 questions">
+          <div class="cap"><span class="num">2</span><div><b>Answer 3 questions</b><small>Who you want to meet, which industries, and which countries.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>Engagement Assistant · Set up</span></div>
+            <div class="sbody">
+              <div class="qgrid">
+                <div class="qbox"><div class="lbl">1. What do they do?</div><div class="pills"><span class="pill">HR Managers</span><span class="pill">Recruiters</span><span class="pill on">Business Owners</span><span class="pill on">Founders</span><span class="pill">Hiring Managers</span></div></div>
+                <div class="qbox"><div class="lbl">2. Which industry?</div><div class="pills"><span class="pill">Tech</span><span class="pill">Banking</span><span class="pill on">Hotels</span><span class="pill on">Restaurants</span><span class="pill on">Cafes</span><span class="pill">Food &amp; Beverage</span></div></div>
+                <div class="qbox"><div class="lbl">3. Where are they based?</div><div class="pills"><span class="pill">Pakistan</span><span class="pill">UAE</span><span class="pill">Saudi Arabia</span><span class="pill on">Qatar</span><span class="pill">UK</span></div></div>
+              </div>
+              <div class="qnext"><span class="fm">Continue →</span></div></div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 3 of 9: Add to Chrome">
+          <div class="cap"><span class="num">3</span><div><b>Add to Chrome</b><small>Laptop with Chrome or Edge: add the free helper once, then reload the app.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>chromewebstore.google.com</span></div>
+            <div class="sbody">
+              <div class="store">
+                <div class="sticon"><span class="logo big"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Engagement Assistant Helper</b><small>Free · Works in Chrome and Edge</small></div></div>
+                <span class="addbtn">Add to Chrome</span>
+              </div>
+              <div class="popup"><b>Add "Engagement Assistant Helper"?</b><small>It can read and change data on linkedin.com and the Engagement Assistant site.</small><div class="lirow"><span class="libtn2 ghost">Cancel</span><span class="libtn2">Add extension</span></div></div>
+              <div class="after"><span class="arrow">Then reload the app →</span><span class="helperon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Auto-comment on</span></div></div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 4 of 9: Find matches">
+          <div class="cap"><span class="num">4</span><div><b>Find matches</b><small>Click Find matches. New like-minded people appear under To do.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>Engagement Assistant · To do</span></div>
+            <div class="sbody">
+              <div class="stop"><div class="fm">↻ Find matches</div><div class="pills"><span class="pill on">Business Owners</span><span class="pill on">Hotels</span><span class="pill on">Restaurants</span><span class="pill">Cafes</span></div></div>
+              <div class="grid3">
+                <div class="pcard"><div class="person"><div class="av">SA</div><div><b>Sara Ali</b><small>Hotel Manager · Marriott</small></div></div><div class="chips"><span class="chip">92% match</span><span class="chip g">Hotels</span></div><div class="lines"><i></i><i></i><i style="width:60%"></i></div></div>
+                <div class="pcard"><div class="person"><div class="av" style="background:linear-gradient(135deg,#ffe3d6,#ffc6ad);color:#b4461a">AK</div><div><b>Ahmed Khalid</b><small>Restaurant Owner</small></div></div><div class="chips"><span class="chip">88% match</span><span class="chip g">Restaurants</span></div><div class="lines"><i></i><i style="width:80%"></i><i style="width:50%"></i></div></div>
+                <div class="pcard"><div class="person"><div class="av" style="background:linear-gradient(135deg,#e4f7ea,#bfe9cd);color:#178a4c">NR</div><div><b>Noor Rahman</b><small>Founder · Bean &amp; Co. Café</small></div></div><div class="chips"><span class="chip">85% match</span><span class="chip g">Cafes</span></div><div class="lines"><i style="width:90%"></i><i></i><i style="width:40%"></i></div></div>
+              </div>
+              <div class="stats"><div><b>42</b><small>posts read</small></div><div><b>3</b><small>people matched</small></div><div><b>80%+</b><small>match only</small></div><div><b>This week</b><small>recent posts</small></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 5 of 9: Country check">
+          <div class="cap"><span class="num">5</span><div><b>Country check</b><small>Each person's LinkedIn location is checked. Only your countries are shown.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>Settings · Where are they based?</span></div>
+            <div class="sbody two">
+              <div class="side">
+                <div class="lbl">Where are they based?</div>
+                <div class="pills col1"><span class="pill">Pakistan</span><span class="pill">UAE</span><span class="pill">Saudi Arabia</span><span class="pill on">Qatar</span><span class="pill">UK</span></div>
+              </div>
+              <div class="checks">
+                <div class="crow ok"><div class="av">SA</div><div><b>Sara Ali</b><small>📍 Doha, Qatar</small></div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+                <div class="crow ok"><div class="av">AK</div><div><b>Ahmed Khalid</b><small>📍 Lusail, Qatar</small></div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+                <div class="crow ok"><div class="av">NR</div><div><b>Noor Rahman</b><small>📍 Al Rayyan, Qatar</small></div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+                <div class="crow no"><div class="av">RK</div><div><b>Raj Kumar</b><small>📍 Mumbai, India</small></div><span class="cross">✕</span></div>
+                <div class="crow no"><div class="av">JM</div><div><b>John M.</b><small>📍 London, UK</small></div><span class="cross">✕</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 6 of 9: Send, then Yes">
+          <div class="cap"><span class="num">6</span><div><b>Send, then Yes</b><small>Read the comment, edit it if you like, then click Send and Yes.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>Engagement Assistant · To do</span></div>
+            <div class="sbody">
+              <div class="dlgwrap">
+                <div class="pcard dim"><div class="person"><div class="av">SA</div><div><b>Sara Ali</b><small>Hotel Manager · Doha, Qatar</small></div></div><div class="said">Congratulations on a great weekend, Sara. A happy team really does show in the guest experience.</div><div class="mbtns"><span class="go">Send</span><span>Edit</span><span>Skip</span></div></div>
+                <div class="dlg2"><b>Post this comment?</b><small>On Sara Ali's post</small><div class="quote">Congratulations on a great weekend, Sara. A happy team really does show in the guest experience.</div><small>LinkedIn opens in a new tab with your comment already written in the box.</small><div class="mbtns"><span class="go">Yes, post it</span><span>No</span></div></div>
+              </div></div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 7 of 9: Click Comment on LinkedIn">
+          <div class="cap"><span class="num">7</span><div><b>Click Comment on LinkedIn</b><small>LinkedIn opens with your comment typed in. Click Comment. On a phone: tap Paste, then Post.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>linkedin.com/feed/update/…</span></div>
+            <div class="sbody li">
+              <div class="lipost">
+                <div class="person"><div class="av">SA</div><div><b>Sara Ali</b><small>Hotel Manager at Marriott · 2d</small></div></div>
+                <div class="litext">Our team welcomed 300 guests this weekend. Great service starts with a happy team, and I am proud of every one of them.</div>
+                <div class="liimg"></div>
+                <div class="liacts"><span>👍 Like</span><span class="hl">💬 Comment</span><span>🔁 Repost</span><span>➤ Send</span></div>
+                <div class="libox"><div class="av me">You</div><div class="field">Congratulations on a great weekend, Sara. A happy team really does show in the guest experience.<span class="caret"></span></div></div>
+                <div class="libtn"><span>Comment</span></div>
+              </div>
+              <div class="banner">✓ Your comment is written in the box. Click the blue Comment button to post it.</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 8 of 9: Done">
+          <div class="cap"><span class="num">8</span><div><b>Done</b><small>It moves to Commented by itself. Up to 3 a day.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>Engagement Assistant · Commented</span></div>
+            <div class="sbody">
+              <div class="donegrid">
+                <div class="today2"><div class="big2">1<small> of 3 comments today</small></div><div class="meter2"><i></i></div><div class="dots3"><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><i></i><i></i></div></div>
+                <div class="pcard"><div class="person"><div class="av">SA</div><div><b>Sara Ali</b><small>Hotel Manager · Doha, Qatar</small></div></div><div class="chips"><span class="chip">92% match</span><span class="chip g">✓ Commented · verified</span></div><div class="said">Congratulations on a great weekend, Sara. A happy team really does show in the guest experience.</div></div>
+              </div></div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Step 9 of 9: My posts on schedule">
+          <div class="cap"><span class="num">9</span><div><b>My posts on schedule</b><small>In Post Studio, write a post with a picture and pick your days. They go out by themselves.</small></div></div>
+          <div class="win shot">
+            <div class="bar"><i></i><i></i><i></i><span>Engagement Assistant · My posts</span></div>
+            <div class="sbody">
+              <div class="stop"><div class="chips"><span class="chip g">● Auto-posting is on</span><span class="chip">3 posts a week</span></div></div>
+              <div class="week">
+                <div class="day"><b>Mon</b><div class="ev done"><small>Posted ✓</small>A lesson I learned this week…</div></div>
+                <div class="day off"><b>Tue</b></div>
+                <div class="day"><b>Wed</b><div class="ev next"><small>Next · 10 AM</small>3 things that make a great team…</div></div>
+                <div class="day off"><b>Thu</b></div>
+                <div class="day"><b>Fri</b><div class="ev"><small>Waiting</small>Proud moment: our team…</div></div>
+                <div class="day off"><b>Sat</b></div>
+                <div class="day off"><b>Sun</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav2">
+        <button class="arrowbtn" data-dir="-1" aria-label="Previous step">←</button>
+        <div class="dots steps9" role="tablist" aria-label="Choose a step">
+        <button role="tab" aria-selected="true" aria-label="Step 1: Sign in with LinkedIn" data-i="0"><em>1</em><span>Sign in with LinkedIn</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 2: Answer 3 questions" data-i="1"><em>2</em><span>Answer 3 questions</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 3: Add to Chrome" data-i="2"><em>3</em><span>Add to Chrome</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 4: Find matches" data-i="3"><em>4</em><span>Find matches</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 5: Country check" data-i="4"><em>5</em><span>Country check</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 6: Send, then Yes" data-i="5"><em>6</em><span>Send, then Yes</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 7: Click Comment on LinkedIn" data-i="6"><em>7</em><span>Click Comment on LinkedIn</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 8: Done" data-i="7"><em>8</em><span>Done</span></button>
+        <button role="tab" aria-selected="false" aria-label="Step 9: My posts on schedule" data-i="8"><em>9</em><span>My posts on schedule</span></button>
+        </div>
+        <button class="arrowbtn" data-dir="1" aria-label="Next step">→</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+<section class="alt" id="how">
+  <div class="in">
+    <div class="head"><span class="kicker">How it works</span><h2>Set up once, then a few minutes a day</h2><p class="sub">Up to 3 comments a day keeps it natural. Nothing is posted until you click Comment yourself.</p></div>
+    <div class="cols">
+      <div class="col">
+        <h3>Set up <em>once · 2 min</em></h3>
+        <p>On your laptop or phone, any browser.</p>
+        <ol class="steps">
+          <li><div><b>Open the app</b><span><a href="https://engage-assistant-tarb.vercel.app/">engage-assistant-tarb.vercel.app</a></span></div></li>
+          <li><div><b>Sign in with LinkedIn</b><span>On LinkedIn's own page. The app never sees your password.</span></div></li>
+          <li><div><b>Answer 3 questions</b><span>Roles, industries and countries you want.</span></div></li>
+          <li><div><b>Laptop with Chrome or Edge?</b><span>Click <b style="display:inline">Add to Chrome</b>, then reload with <kbd>F5</kbd>. You'll see <b style="display:inline">Auto-comment on</b>.</span></div></li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>Every day <em>laptop</em></h3>
+        <p>With the free helper in Chrome or Edge.</p>
+        <ol class="steps g">
+          <li><div><b>Click Find matches</b><span>New people from your countries appear under To do.</span></div></li>
+          <li><div><b>Read the post and the comment</b><span>Edit it, or click ↻ for another one.</span></div></li>
+          <li><div><b>Click Send, then Yes</b><span>LinkedIn opens with your comment already typed in.</span></div></li>
+          <li><div><b>Click LinkedIn's blue Comment button</b><span>Done. It moves to Commented by itself.</span></div></li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>Every day <em>phone</em></h3>
+        <p>Or any browser without the helper.</p>
+        <ol class="steps o">
+          <li><div><b>Tap Find matches</b><span>Same people, same country check.</span></div></li>
+          <li><div><b>Tap Send, then Yes</b><span>Your comment is copied and the LinkedIn post opens by itself.</span></div></li>
+          <li><div><b>Tap Add a comment, Paste, Post</b><span>Press and hold in the box to paste.</span></div></li>
+          <li><div><b>Back in the app, tap I posted it</b><span>Once you can see your comment under the post.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="posts">
+  <div class="in split">
+    <div>
+      <span class="kicker">Post Studio</span>
+      <h2>Your own posts, written, designed and published for you</h2>
+      <p class="sub">Open <b>Post Studio</b>, pick what you want to say, and it does the rest.</p>
+      <ul class="list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pick a type: a win, tips, a lesson, behind the scenes, news, hiring, a thank you, a question or an insight. <b>Ideas for your industry</b> are suggested.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Type your main point and press <b>Write my post</b>. You get <b>3 versions</b> to choose from, with hashtags.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Add a <b>picture</b> made for you (big words, tips list, big number, announcement) or your own photo with words on it.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Choose <b>how many a week</b> and <b>which days</b>. One post goes out each chosen day, around <b>10 AM Pakistan time</b>, even with your phone off.</span></li>
+      </ul>
+      <p style="margin-top:18px"><a class="btn green" href="https://engage-assistant-tarb.vercel.app/studio">Open Post Studio</a></p>
+    </div>
+    <div class="win" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>My posts</span></div>
+      <div class="mbody">
+        <div><div class="lbl">How many posts a week?</div><div class="pills"><span class="pill">1</span><span class="pill">2</span><span class="pill on">3</span><span class="pill">5</span><span class="pill">7</span></div></div>
+        <div><div class="lbl">On which days?</div><div class="pills"><span class="pill on">Mon</span><span class="pill">Tue</span><span class="pill on">Wed</span><span class="pill">Thu</span><span class="pill on">Fri</span><span class="pill">Sat</span><span class="pill">Sun</span></div></div>
+        <div class="chips"><span class="chip g">Auto-posting is on</span><span class="chip">Next: Wednesday</span></div>
+        <div class="said">3 things that make a great team in hospitality: 1. Clear roles 2. Fair shifts 3. Saying thank you. Which one would you add?</div>
+        <div class="mbtns"><span class="go">Post now</span><span>Edit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="browsers">
+  <div class="in">
+    <div class="head"><span class="kicker">Works everywhere</span><h2>Share it with anyone</h2><p class="sub">No restrictions. Every browser and every phone can use it.</p></div>
+    <div class="browsers">
+      <div class="bcard"><b>Chrome, Edge or Brave on a laptop</b><span class="tag g">Typed in for you</span><p>Add the free helper once. Your comment is typed into LinkedIn and you click Comment. Works on Windows and Mac.</p></div>
+      <div class="bcard"><b>Safari, Firefox, Opera, work laptops</b><span class="tag g">Typed in with one click</span><p>Drag the Fill comment button onto your bookmarks bar once (the app shows it). On the LinkedIn post, click it and your comment is typed in. Nothing to install.</p></div>
+      <div class="bcard"><b>Android and iPhone</b><span class="tag g">Typed in with one tap</span><p>Save the Fill comment bookmark once (the app shows the steps). Open the post in Chrome or Safari, tap the address bar, type Fill and tap it. Or just paste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="in">
+    <div class="head"><span class="kicker">Questions</span><h2>Good to know</h2></div>
+    <div class="faq">
+      <div>
+        <details><summary>Will it comment without me?</summary><p>No. It only prepares the comment. You decide whether to click Comment on LinkedIn.</p></details>
+        <details><summary>Is my LinkedIn password safe?</summary><p>Yes. You sign in on LinkedIn's own page, and the app never sees or stores your password.</p></details>
+        <details><summary>Will it only show people from my country?</summary><p>Yes. Each person's LinkedIn profile location is checked first. People from other countries, or whose country can't be confirmed, are skipped.</p></details>
+        <details><summary>Why only 3 comments a day?</summary><p>A few thoughtful comments look natural and build real connections. You can choose 1, 2 or 3 a day in Settings.</p></details>
+      </div>
+      <div>
+        <details><summary>How does auto-posting work?</summary><p>In Post Studio, write your posts (with a picture if you like), choose your days and switch auto-posting on. One post goes out on each chosen day around 10 AM Pakistan time (9 AM UAE, 8 AM Qatar and Saudi Arabia). Switch it off any time.</p></details>
+        <details><summary>The comment wasn't typed in. What now?</summary><p>With the helper: check the app says "Auto-comment on", or reload the page. With Fill comment: tap the comment icon under the post first, then press Fill comment again. You can always paste it: click Add a comment on LinkedIn, press <kbd>Ctrl</kbd>+<kbd>V</kbd> (Mac: <kbd>⌘</kbd>+<kbd>V</kbd>), then Comment.</p></details>
+        <details><summary>Does it work on a Mac or iPhone?</summary><p>Yes. On a Mac, Chrome or Edge types the comment in for you. In Safari, on a Mac or iPhone, use the Fill comment bookmark, or paste the comment that is already copied.</p></details>
+        <details><summary>How do I remove the helper?</summary><p>In Chrome, open chrome://extensions, find Engagement Assistant Helper, and click Remove.</p></details>
+      </div>
+    </div>
+    <div class="note"><b>Use it like a person, not a robot.</b> Make each comment your own and keep to a few a day. Posting lots of comments quickly could get a LinkedIn account restricted.</div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="in">
+    <div class="cta">
+      <div><h2>Ready in 2 minutes</h2><p>Open the app, sign in with LinkedIn, and answer 3 questions.</p></div>
+      <div class="ctas">
+        <a class="btn white" href="https://engage-assistant-tarb.vercel.app/">Open Engagement Assistant</a>
+        <a class="btn wa" href="https://wa.me/?text=How%20to%20use%20Engagement%20Assistant%3A%20https%3A%2F%2Fengage-assistant-tarb.vercel.app%2Fguide"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Engagement Assistant · <a href="/privacy.html">Privacy policy</a></footer>
+<script>
+// Carousels: dots/tabs, auto-advance (pauses on hover/focus), arrow keys and swipe.
+document.querySelectorAll('.carousel').forEach((car) => {
+  const slides = [...car.querySelector('.slides').children], dots = [...car.querySelectorAll('.dots button')];
+  let i = 0, timer = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = car.classList.contains('big') ? 6000 : 4500;
+  const go = (n) => {
+    n = (n + slides.length) % slides.length; if (n === i) return;
+    const old = slides[i]; old.classList.remove('on'); old.classList.add('out'); setTimeout(() => old.classList.remove('out'), 600);
+    i = n; slides[i].classList.add('on');
+    dots.forEach((d, k) => d.setAttribute('aria-selected', k === i));
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => { if (!reduce) { stop(); timer = setInterval(() => go(i + 1), wait); } };
+  const host = car.closest('section, header');
+  dots.forEach((d) => d.addEventListener('click', () => { go(Number(d.dataset.i)); start(); if (host) host.scrollLeft = 0; }));
+  car.querySelectorAll('.arrowbtn').forEach((b) => b.addEventListener('click', () => { go(i + Number(b.dataset.dir)); start(); if (host) host.scrollLeft = 0; }));
+  car.addEventListener('mouseenter', stop); car.addEventListener('mouseleave', start);
+  car.addEventListener('focusin', stop); car.addEventListener('focusout', start);
+  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { go(i + 1); dots[i].focus(); } if (e.key === 'ArrowLeft') { go(i - 1); dots[i].focus(); } });
+  let x0 = null;
+  car.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  car.addEventListener('touchend', (e) => { if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); } x0 = null; start(); });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  start();
+});
+</script>
+</body>
+</html>

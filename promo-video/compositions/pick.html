@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #161a18; }
+    .s2-bg { position: absolute; inset: 0; background: #f5f6f8; }
+    .s2-all { position: absolute; inset: 0; }
+    .s2-h { position: absolute; left: 120px; top: 330px; font-family: 'Archivo Black', sans-serif; font-size: 168px; line-height: 0.95; letter-spacing: -0.03em; }
+    .s2-h .w { display: inline-block; }
+    .s2-sub { position: absolute; left: 124px; top: 506px; font-size: 62px; font-weight: 700; color: #0f766e; letter-spacing: -0.01em; }
+    .s2-card { position: absolute; left: 120px; top: 640px; width: 660px; height: 608px; background: #fff; border-radius: 28px; box-shadow: 0 30px 60px rgba(0,0,0,.12); }
+    .s2-lbl { position: absolute; left: 156px; font-size: 30px; font-weight: 700; color: #5b625f; }
+    .s2-pill { position: absolute; height: 64px; border: 2px solid #d5dbd8; border-radius: 999px; background: #fff; font-size: 31px; font-weight: 700; color: #161a18; display: flex; align-items: center; justify-content: center; }
+    .s2-btn { position: absolute; left: 156px; top: 1124px; width: 588px; height: 88px; border-radius: 44px; background: #0f766e; color: #fff; font-size: 38px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .s2-zoom { position: absolute; left: 156px; top: 1124px; width: 588px; height: 88px; border-radius: 44px; background: #0f766e; opacity: 0; }
+    .s2-cursor { position: absolute; left: 0; top: 0; width: 72px; height: 108px; }
+  </style>
+  <div id="root" data-composition-id="pick" data-width="1080" data-height="1920">
+    <div class="s2-bg" id="s2-bg"></div>
+    <div class="s2-all" id="s2-all">
+      <div class="s2-h" id="s2-h"><span class="w">Pick</span> <span class="w">who</span></div>
+      <div class="s2-sub" id="s2-sub">you want to meet</div>
+      <div class="s2-card" id="s2-card"></div>
+      <div id="s2-ui">
+        <div class="s2-lbl" style="top:676px">What do they do?</div>
+        <div class="s2-pill" id="s2-hr" style="left:156px;top:724px;width:260px">HR Managers</div>
+        <div class="s2-pill" style="left:432px;top:724px;width:228px">Recruiters</div>
+        <div class="s2-pill" id="s2-fo" style="left:156px;top:800px;width:200px">Founders</div>
+        <div class="s2-pill" style="left:372px;top:800px;width:304px">Business Owners</div>
+        <div class="s2-lbl" style="top:900px">Where are they based?</div>
+        <div class="s2-pill" id="s2-pk" style="left:156px;top:948px;width:190px">Pakistan</div>
+        <div class="s2-pill" id="s2-ae" style="left:362px;top:948px;width:120px">UAE</div>
+        <div class="s2-pill" style="left:498px;top:948px;width:140px">Qatar</div>
+        <div class="s2-pill" style="left:156px;top:1024px;width:240px">Saudi Arabia</div>
+        <div class="s2-pill" style="left:412px;top:1024px;width:100px">UK</div>
+        <div class="s2-btn" id="s2-btn">↻ Find matches</div>
+      </div>
+    </div>
+    <div class="s2-zoom" id="s2-zoom" data-layout-ignore></div>
+    <svg class="s2-cursor" id="s2-cursor" viewBox="0 0 44 66" data-layout-ignore><path d="M2 2 L2 54 L15 42 L25 63 L35 58 L25 38 L42 38 Z" fill="#161a18" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // whip in from below over the blue
+      tl.fromTo("#s2-bg", { y: 1920 }, { y: 0, duration: 0.32, ease: "power3.out" }, 0);
+      tl.fromTo("#s2-all", { y: 900, filter: "blur(16px)" }, { y: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 0.02);
+      tl.fromTo("#s2-h .w", { color: "#c9cfcc" }, { color: "#161a18", duration: 0.12, stagger: 0.25, ease: "none" }, 0.2);
+      tl.fromTo("#s2-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, 0.55);
+      // cursor path: tip lands on each target, the click causes the change on the same frame
+      const pts = [[286, 756, 1.0, "#s2-hr"], [256, 832, 1.5, "#s2-fo"], [251, 980, 2.0, "#s2-pk"], [422, 980, 2.5, "#s2-ae"], [450, 1168, 3.1, null]];
+      tl.fromTo("#s2-cursor", { x: 1150, y: 1560 }, { x: pts[0][0], y: pts[0][1], duration: 0.5, ease: "power3.out" }, pts[0][2] - 0.55);
+      pts.forEach(function (p, i) {
+        if (i > 0) tl.to("#s2-cursor", { x: p[0], y: p[1], duration: 0.34, ease: "power2.inOut" }, p[2] - 0.38);
+        tl.to("#s2-cursor", { scale: 0.86, duration: 0.06, ease: "power2.out", transformOrigin: "0% 0%" }, p[2] - 0.03);
+        tl.to("#s2-cursor", { scale: 1, duration: 0.12, ease: "power2.out" }, p[2] + 0.04);
+        if (p[3]) {
+          tl.set(p[3], { backgroundColor: "#0f766e", borderColor: "#0f766e", color: "#ffffff" }, p[2]);
+          tl.fromTo(p[3], { scale: 0.92 }, { scale: 1, duration: 0.3, ease: "expo.out" }, p[2]);
+        }
+      });
+      tl.set("#s2-btn", { backgroundColor: "#115e59" }, 3.1);
+      tl.fromTo("#s2-btn", { scale: 0.95 }, { scale: 1, duration: 0.15, ease: "power2.out" }, 3.1);
+      // zoom through the button: its teal becomes the next world
+      tl.set("#s2-zoom", { opacity: 1 }, 3.22);
+      tl.fromTo("#s2-zoom", { scale: 1, borderRadius: 44 }, { scale: 26, borderRadius: 0, duration: 0.5, ease: "power3.in" }, 3.22);
+      tl.to("#s2-all", { filter: "blur(15px)", opacity: 0, duration: 0.3, ease: "power2.in" }, 3.25);
+      tl.to("#s2-cursor", { opacity: 0, duration: 0.15 }, 3.25);
+      window.__timelines["pick"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,42 @@
+{
+  "rewrites": [
+    {
+      "source": "/guide",
+      "destination": "/guide.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio.html"
+    },
+    {
+      "source": "/autopost-hub",
+      "destination": "/studio.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/ai",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/post-cron",
+      "schedule": "0 4 * * *"
+    }
+  ],
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 60
+    }
+  }
+}

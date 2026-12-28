@@ -1957,12 +1957,12 @@ function cmBar(items, tab) {
 const cmWhen = (p) => st.tab === 'done' ? (st.done[p.id] || {}).at : p.found ? p.found + 'T12:00:00' : 0;
 const cmAt = (p, tab) => { const d = st.done[p.id] || {}; const w = tab === 'done' || (tab === 'hist' && d.at) ? d.at : p.found ? p.found + 'T12:00:00' : 0; return w ? +new Date(w) : 0; };
 const cmDt = (tab) => (CM.dt && CM.dt[tab]) || { m: 'any', v: '' };
-function cmDateOk(ts, tab) {
-  const f = cmDt(tab); if (f.m === 'any') return true; if (!ts) return false;
+const CM_DR = { today: 1, d7: 7, d14: 14, d30: 30, m3: 91, m6: 183, y1: 365 };
+function cmDateOk(ts, tab, mode) {
+  const f = mode ? { m: mode, v: '' } : cmDt(tab); if (f.m === 'any') return true; if (!ts) return false;
   const d = new Date(+ts), now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if (f.m === 'today') return d >= day0;
-  if (f.m === 'week') { const w0 = new Date(day0); w0.setDate(w0.getDate() - ((w0.getDay() + 6) % 7)); return d >= w0; }
-  if (f.m === 'month') return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  if (f.m === 'week') f.m = 'd7'; if (f.m === 'month') f.m = 'd30';
+  if (CM_DR[f.m]) { const from = new Date(day0); from.setDate(from.getDate() - (CM_DR[f.m] - 1)); return d >= from; }
   const ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   if (f.m === 'date') return !f.v || ymd === f.v;
   if (f.m === 'pmonth') return !f.v || ymd.slice(0, 7) === f.v;
@@ -1970,8 +1970,11 @@ function cmDateOk(ts, tab) {
 }
 function cmDateUi(tab) {
   if (!['todo', 'done', 'hist'].includes(tab)) return '';
-  const f = cmDt(tab), o = (k, l) => `<option value="${k}" ${f.m === k ? 'selected' : ''}>${l}</option>`;
-  return `<div class="cm-dt"><i class="fi fi-rr-calendar" aria-hidden="true"></i><select id="cmD" aria-label="Filter by date">${o('any', 'Any time')}${o('today', 'Today')}${o('week', 'This week')}${o('month', 'This month')}${o('date', 'Pick a day')}${o('pmonth', 'Pick a month')}</select>${f.m === 'date' ? `<input id="cmDv" type="date" value="${esc(f.v)}" aria-label="Day">` : f.m === 'pmonth' ? `<input id="cmDv" type="month" value="${esc(f.v)}" aria-label="Month">` : ''}</div>`;
+  const f = cmDt(tab), m = f.m === 'week' ? 'd7' : f.m === 'month' ? 'd30' : f.m;
+  const pool = (ALL_PEOPLE || []).filter((p) => tab === 'hist' || tabOf(p) === tab).map((p) => cmAt(p, tab));
+  const cnt = (k) => k === 'any' ? pool.length : pool.filter((t) => cmDateOk(t, tab, k)).length;
+  const o = (k, l) => { const n = (k === 'date' || k === 'pmonth') ? '' : ` (${cnt(k)})`; return `<option value="${k}" ${m === k ? 'selected' : ''}>${l}${n}</option>`; };
+  return `<div class="cm-dt"><i class="fi fi-rr-calendar" aria-hidden="true"></i><select id="cmD" aria-label="Filter by date">${o('any', 'Any time')}${o('today', 'Today')}${o('d7', 'Last 7 days')}${o('d14', 'Last 2 weeks')}${o('d30', 'Last month')}${o('m3', 'Last 3 months')}${o('m6', 'Last 6 months')}${o('y1', 'Last year')}${o('date', 'Pick a day')}${o('pmonth', 'Pick a month')}</select>${m === 'date' ? `<input id="cmDv" type="date" value="${esc(f.v)}" aria-label="Day">` : m === 'pmonth' ? `<input id="cmDv" type="month" value="${esc(f.v)}" aria-label="Month">` : ''}</div>`;
 }
 function cmRow(p, tabArg) {
   const tab = tabArg || st.tab, s = statusOf(p), d = st.done[p.id] || {}, open = CM.open[p.id];
@@ -2049,7 +2052,7 @@ function cmFilter() {
     document.querySelectorAll('.cm-row').forEach((r) => { const ok = (!q || (r.dataset.hay || '').includes(q)) && (st.tab !== 'done' || CM.f === 'all' || r.dataset.tag === CM.f) && cmDateOk(r.dataset.at, st.tab); r.hidden = !ok; if (ok) shown++; });
     document.querySelectorAll('.cm-grp').forEach((g) => { const vis = g.querySelectorAll('.cm-row:not([hidden])').length; g.hidden = !vis; g.querySelector('.cm-n').textContent = '· ' + vis; if ((q || CM.f !== 'all' || cmDt(st.tab).m !== 'any') && vis) g.open = true; });
   }
-  const none = document.querySelector('.cm-none'); if (none) none.hidden = !!shown || (!q && cmDt(st.tab).m === 'any');
+  const none = document.querySelector('.cm-none'); if (none) none.hidden = !!shown || (!q && cmDt(st.tab).m === 'any'); if (none && !shown && !q && cmDt(st.tab).m !== 'any') none.textContent = 'No posts in this time. Try a longer time, like Last 3 months.'; else if (none && q) none.textContent = 'Nothing matches your search.';
 }
 document.addEventListener('change', (e) => {
   if (e.target.id !== 'cmD' && e.target.id !== 'cmDv') return;

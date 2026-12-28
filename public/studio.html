@@ -1011,6 +1011,19 @@ body.navmini .sidefoot{display:none}
   #v-ai .how small{color:#c2ccd6!important}
   #v-ai .step h2,#v-ai .top h1,#v-ai .ai-check b{color:#f2f5f8!important}
 }
+
+/* Dark mode: lighter background */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1b2028!important;--card:#232a33!important;--soft:#20262e!important;--line:#3a4451!important;--line2:#2e3640!important;--ink:#f1f4f7!important;--ink2:#d6dde5!important;--mute:#a7b2bf!important;--side:#1f252d!important;--brandbg:#1f3a37!important;--okbg:#1f3a37!important}
+  body{background:#1b2028!important}
+  .side,aside,nav.side{background:#1f252d!important}
+  .card{background:#232a33!important;border-color:#3a4451!important}
+  #v-ai input.t,#v-ai textarea.t,input.t,textarea.t,select.t{background:#1d232b!important;border-color:#404b59!important}
+  .ai-wait,.notice.info,html body #v-ai .notice.info{background:#24324a!important;border-color:#3b5277!important}
+  .ai-run.ok{background:#1f3a2c!important}
+  .how .hi{background:#2e3a4c!important}
+  html body #v-ai .btn.ghost{background:#2c3541!important;border-color:#404b59!important}
+}
 </style>
 </head>
 <body>

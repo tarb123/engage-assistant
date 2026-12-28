@@ -3,3 +3,12 @@ node_modules
 
 .vercel
 .env*
+
+npx
+public/public
+.claude
+promo-video
+screenshots
+*.mp4
+*.zip
+*.pdf

@@ -1214,6 +1214,14 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
 
 .theme-tog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;margin:6px 0}
 .theme-tog:hover{border-color:var(--ink2)}
+
+/* Picture tabs: underline style with sliding blue line */
+.pt-tabs{position:relative;background:none!important;border:0!important;border-bottom:1px solid var(--line2)!important;border-radius:0!important;padding:0!important;gap:2px!important}
+.pt-tab{background:none!important;box-shadow:none!important;border-radius:0!important;padding:9px 12px 10px!important;color:var(--mute)!important;transition:color .2s}
+.pt-tab:hover{color:var(--ink)!important}
+.pt-tab.on{color:#0a66c2!important}
+.pt-ind{position:absolute;bottom:-1px;left:0;height:2.5px;width:0;background:#0a66c2;border-radius:2px 2px 0 0;transition:transform .35s cubic-bezier(.4,1.4,.5,1),width .35s cubic-bezier(.4,1.4,.5,1);pointer-events:none}
+@media (prefers-color-scheme:dark){.pt-tabs{background:none!important;border-bottom-color:#2e3640!important}.pt-tab.on{color:#7fb2ff!important;background:none!important}.pt-ind{background:#7fb2ff}}
 </style>
 </head>
 <body><script>
@@ -2804,7 +2812,10 @@ document.addEventListener('click', (e) => { const p = e.target.closest('.pv.clam
 </script>
 <script>
 (function(){var tabs=document.querySelectorAll('.pt-tab'),panes=document.querySelectorAll('.pt-pane');
-function go(k){tabs.forEach(function(t){var on=t.dataset.pt===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});panes.forEach(function(p){p.hidden=p.dataset.pane!==k});try{localStorage.setItem('ea-pt',k)}catch(e){}}
+var bar=document.querySelector('.pt-tabs'),ind=document.createElement('span');ind.className='pt-ind';if(bar)bar.appendChild(ind);
+function mv(){var a=document.querySelector('.pt-tab.on');if(!a||!a.offsetWidth)return;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)'}
+window.addEventListener('resize',mv);if(window.ResizeObserver&&bar)new ResizeObserver(mv).observe(bar);
+function go(k){tabs.forEach(function(t){var on=t.dataset.pt===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});requestAnimationFrame(mv);panes.forEach(function(p){p.hidden=p.dataset.pane!==k});try{localStorage.setItem('ea-pt',k)}catch(e){}}
 tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.pt)})});
 var k='look';try{k=localStorage.getItem('ea-pt')||'look'}catch(e){}go(k);})();
 </script>

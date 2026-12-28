@@ -1511,6 +1511,15 @@ html body .cm-card .card.pc{padding-top:38px!important}
 html body #list .card.pc .pc-top{display:none!important}
 html body #list .card.pc{padding-top:16px!important;position:relative!important}
 html body #list .card.pc>.icons{position:absolute!important;top:0!important;right:14px!important;left:auto!important;margin:0!important;align-self:auto}
+
+.cm-dt{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);flex:0 0 auto}
+.cm-dt i{line-height:0;color:var(--mute);font-size:14px}
+.cm-dt select,.cm-dt input{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);outline:none;cursor:pointer}
+.cm-dt input{border-left:1px solid var(--line);padding-left:8px}
+:root[data-theme=dark] .cm-dt{background:#262e38;border-color:#3a4451}
+:root[data-theme=dark] .cm-dt select option{background:#262e38}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cm-dt{background:#262e38;border-color:#3a4451}}
+.cm-grp[hidden],.cm-row[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1926,6 +1935,7 @@ function cmBar(items, tab) {
   const f = (k, label) => `<button class="cm-f" data-cm="f" data-k="${k}" aria-pressed="${CM.f === k}">${label} <span>${n(k)}</span></button>`;
   return `<div class="cm-bar">${(CM.f = 'all', '')}
     <label class="cm-q"><i class="fi fi-rr-search" aria-hidden="true"></i><input id="cmQ" type="search" placeholder="${CM_PH[tab]}" value="${esc(cmQ(tab))}" aria-label="Search"></label>
+    ${cmDateUi(tab)}
     ${tab === 'todo' ? `<button class="cm-find" data-cm="find" type="button"><img src="/img/find-matches.png" alt="" width="18" height="18"> Find matches</button>` : ''}
     ${tab !== 'hist' ? `<div class="cm-view" role="group" aria-label="View">
       <button data-cm="view" data-k="list" aria-pressed="${cmView(tab) === 'list'}" title="List"><i class="fi fi-rr-list"></i> List</button>
@@ -1934,6 +1944,24 @@ function cmBar(items, tab) {
   </div>`;
 }
 const cmWhen = (p) => st.tab === 'done' ? (st.done[p.id] || {}).at : p.found ? p.found + 'T12:00:00' : 0;
+const cmAt = (p, tab) => { const d = st.done[p.id] || {}; const w = tab === 'done' || (tab === 'hist' && d.at) ? d.at : p.found ? p.found + 'T12:00:00' : 0; return w ? +new Date(w) : 0; };
+const cmDt = (tab) => (CM.dt && CM.dt[tab]) || { m: 'any', v: '' };
+function cmDateOk(ts, tab) {
+  const f = cmDt(tab); if (f.m === 'any') return true; if (!ts) return false;
+  const d = new Date(+ts), now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (f.m === 'today') return d >= day0;
+  if (f.m === 'week') { const w0 = new Date(day0); w0.setDate(w0.getDate() - ((w0.getDay() + 6) % 7)); return d >= w0; }
+  if (f.m === 'month') return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  const ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  if (f.m === 'date') return !f.v || ymd === f.v;
+  if (f.m === 'pmonth') return !f.v || ymd.slice(0, 7) === f.v;
+  return true;
+}
+function cmDateUi(tab) {
+  if (!['todo', 'done', 'hist'].includes(tab)) return '';
+  const f = cmDt(tab), o = (k, l) => `<option value="${k}" ${f.m === k ? 'selected' : ''}>${l}</option>`;
+  return `<div class="cm-dt"><i class="fi fi-rr-calendar" aria-hidden="true"></i><select id="cmD" aria-label="Filter by date">${o('any', 'Any time')}${o('today', 'Today')}${o('week', 'This week')}${o('month', 'This month')}${o('date', 'Pick a day')}${o('pmonth', 'Pick a month')}</select>${f.m === 'date' ? `<input id="cmDv" type="date" value="${esc(f.v)}" aria-label="Day">` : f.m === 'pmonth' ? `<input id="cmDv" type="month" value="${esc(f.v)}" aria-label="Month">` : ''}</div>`;
+}
 function cmRow(p, tabArg) {
   const tab = tabArg || st.tab, s = statusOf(p), d = st.done[p.id] || {}, open = CM.open[p.id];
   const w = tab === 'done' || (tab === 'hist' && d.at) ? d.at : p.found ? p.found + 'T12:00:00' : 0;
@@ -1947,7 +1975,7 @@ function cmRow(p, tabArg) {
   else tagB = `<button class="cm-tag t-posted" data-act="undo" data-id="${p.id}" title="Move back to To do">Move back</button>`;
   const view = d.commentUrn ? commentLink(d.commentUrn, p.post) : p.post;
   const hay = [p.name, p.headline, d.text, tab === 'todo' ? textFor(p) : '', CM.note[p.id] || ''].join(' ').toLowerCase();
-  return `<div class="cm-row${open ? ' open' : ''}" data-id="${p.id}" data-tag="${tab === 'done' ? cmTagOf(p) : ''}" data-hay="${esc(hay)}">
+  return `<div class="cm-row${open ? ' open' : ''}" data-at="${w ? +new Date(w) : ''}" data-id="${p.id}" data-tag="${tab === 'done' ? cmTagOf(p) : ''}" data-hay="${esc(hay)}">
     <div class="cm-main" data-cm="toggle" data-id="${p.id}" role="button" tabindex="0" aria-expanded="${!!open}">
       <div class="cm-who"><b>${esc(p.name)}</b><small>${tab === 'todo' || tab === 'hist' ? `<span class="cm-sc">${p.score}%</span> · ` : ''}${esc(role || 'LinkedIn')}${date ? ' · ' + esc(date) : ''}</small></div>
       <div class="cm-txt">${txt ? '"' + esc(txt) + '"' : `<span class="cm-mute">${esc(p.headline || '')}</span>`}${CM.note[p.id] ? `<small class="cm-nt"><i class="fi fi-rr-note"></i> ${esc(CM.note[p.id])}</small>` : ''}</div>
@@ -2007,11 +2035,18 @@ function cmFilter() {
     document.querySelectorAll('#list .hrow').forEach((r) => { const ok = !q || r.textContent.toLowerCase().includes(q); r.hidden = !ok; if (ok) shown++; });
     document.querySelectorAll('#list .hday').forEach((c) => { c.hidden = !!q && !c.querySelector('.hrow:not([hidden])'); });
   } else {
-    document.querySelectorAll('.cm-row').forEach((r) => { const ok = (!q || (r.dataset.hay || '').includes(q)) && (st.tab !== 'done' || CM.f === 'all' || r.dataset.tag === CM.f); r.hidden = !ok; if (ok) shown++; });
-    document.querySelectorAll('.cm-grp').forEach((g) => { const vis = g.querySelectorAll('.cm-row:not([hidden])').length; g.hidden = !vis; g.querySelector('.cm-n').textContent = '· ' + vis; if ((q || CM.f !== 'all') && vis) g.open = true; });
+    document.querySelectorAll('.cm-row').forEach((r) => { const ok = (!q || (r.dataset.hay || '').includes(q)) && (st.tab !== 'done' || CM.f === 'all' || r.dataset.tag === CM.f) && cmDateOk(r.dataset.at, st.tab); r.hidden = !ok; if (ok) shown++; });
+    document.querySelectorAll('.cm-grp').forEach((g) => { const vis = g.querySelectorAll('.cm-row:not([hidden])').length; g.hidden = !vis; g.querySelector('.cm-n').textContent = '· ' + vis; if ((q || CM.f !== 'all' || cmDt(st.tab).m !== 'any') && vis) g.open = true; });
   }
-  const none = document.querySelector('.cm-none'); if (none) none.hidden = !!shown || !q;
+  const none = document.querySelector('.cm-none'); if (none) none.hidden = !!shown || (!q && cmDt(st.tab).m === 'any');
 }
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'cmD' && e.target.id !== 'cmDv') return;
+  CM.dt = CM.dt || {}; const cur = cmDt(st.tab);
+  CM.dt[st.tab] = e.target.id === 'cmD' ? { m: e.target.value, v: '' } : { m: cur.m, v: e.target.value };
+  cmSave(); render();
+  if (e.target.id === 'cmD' && (e.target.value === 'date' || e.target.value === 'pmonth')) { const v = $('cmDv'); if (v) { v.focus(); try { v.showPicker(); } catch (x) {} } }
+});
 document.addEventListener('input', (e) => {
   if (e.target.id === 'cmQ') { CM.qs[st.tab] = e.target.value; cmSave(); if (st.tab === 'hist' || st.tab === 'posts' || cmView(st.tab) === 'list') cmFilter(); else { clearTimeout(window._cmT); window._cmT = setTimeout(() => { render(); const i = $('cmQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 400); } }
   if (e.target.dataset && e.target.dataset.cmnote) { const v = e.target.value.trim(); if (v) CM.note[e.target.dataset.cmnote] = v; else delete CM.note[e.target.dataset.cmnote]; cmSave(); }
@@ -2204,7 +2239,7 @@ function render() {
   const listable = ['todo', 'done', 'skip'].includes(st.tab);
   if (listable && cmView(st.tab) === 'list' && items.length) { $('list').innerHTML = tabListHtml(items); cmFilter(); return; }
   let shown = items;
-  if (listable && items.length) { const q = cmQ(st.tab).toLowerCase().trim(); shown = items.filter((p) => (st.tab !== 'done' || CM.f === 'all' || cmTagOf(p) === CM.f) && (!q || cmHay(p).includes(q))); }
+  if (listable && items.length) { const q = cmQ(st.tab).toLowerCase().trim(); shown = items.filter((p) => (st.tab !== 'done' || CM.f === 'all' || cmTagOf(p) === CM.f) && (!q || cmHay(p).includes(q)) && cmDateOk(cmAt(p, st.tab), st.tab)); }
   $('list').innerHTML = (listable && items.length ? cmBar(items) : '') + (shown.length ? shown.map(card).join('') : items.length ? '<div class="card empty" style="grid-column:1/-1">Nothing matches your search.</div>' : `<div class="card empty">${empty}</div>`);
 }
 

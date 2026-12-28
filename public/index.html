@@ -1924,10 +1924,9 @@ function cmBar(items, tab) {
   tab = tab || st.tab;
   const n = (k) => items.filter((p) => k === 'all' || cmTagOf(p) === k).length;
   const f = (k, label) => `<button class="cm-f" data-cm="f" data-k="${k}" aria-pressed="${CM.f === k}">${label} <span>${n(k)}</span></button>`;
-  return `<div class="cm-bar">
+  return `<div class="cm-bar">${(CM.f = 'all', '')}
     <label class="cm-q"><i class="fi fi-rr-search" aria-hidden="true"></i><input id="cmQ" type="search" placeholder="${CM_PH[tab]}" value="${esc(cmQ(tab))}" aria-label="Search"></label>
     ${tab === 'todo' ? `<button class="cm-find" data-cm="find" type="button"><img src="/img/find-matches.png" alt="" width="18" height="18"> Find matches</button>` : ''}
-    ${tab === 'done' ? `<div class="cm-fs">${f('all', 'All')}${f('replied', 'Got a reply')}${f('follow', 'Follow up')}${f('posted', 'No reply yet')}</div>` : ''}
     ${tab !== 'hist' ? `<div class="cm-view" role="group" aria-label="View">
       <button data-cm="view" data-k="list" aria-pressed="${cmView(tab) === 'list'}" title="List"><i class="fi fi-rr-list"></i> List</button>
       <button data-cm="view" data-k="cards" aria-pressed="${cmView(tab) === 'cards'}" title="Cards"><i class="fi fi-rr-apps"></i> Cards</button>
@@ -1996,7 +1995,7 @@ function tabListHtml(items) {
   const groups = tab === 'todo' ? [['Ready for you', ord, true]] : [['This week', ord.filter((p) => age(p) < 7), true], ['This month', ord.filter((p) => age(p) >= 7 && age(p) < 31), true], ['Earlier', ord.filter((p) => age(p) >= 31), false]];
   const follow = tab === 'done' ? items.filter((p) => cmTagOf(p) === 'follow').length : 0;
   return `<div class="cm-wrap">${cmBar(items)}
-    ${follow ? `<div class="cm-remind"><i class="fi fi-rr-bell"></i> <b>${follow} ${follow === 1 ? 'person' : 'people'} to follow up.</b> <button data-cm="f" data-k="follow">Show them</button></div>` : ''}
+    ${follow ? `<div class="cm-remind"><i class="fi fi-rr-bell"></i> <b>${follow} ${follow === 1 ? 'person' : 'people'} to follow up.</b></div>` : ''}
     ${cmGroups(groups.map(([t, ps, op]) => [t, ps.map((p) => cmRow(p)).join(''), ps.length, op]))}
     <div class="cm-none" hidden>Nothing matches your search.</div>
   </div>`;

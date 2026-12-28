@@ -1520,6 +1520,13 @@ html body #list .card.pc>.icons{position:absolute!important;top:0!important;righ
 :root[data-theme=dark] .cm-dt select option{background:#262e38}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cm-dt{background:#262e38;border-color:#3a4451}}
 .cm-grp[hidden],.cm-row[hidden]{display:none!important}
+
+/* open row: no extra box around the post */
+html body .cm-rows:has(> .cm-row.open:only-child){background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+html body .cm-row.open{background:transparent!important}
+html body .cm-rows:has(> .cm-row.open){overflow:visible!important}
+html body .cm-more{padding:4px 0 8px!important}
+html body .cm-rows:not(:has(> .cm-row.open:only-child)) .cm-more{padding:4px 12px 10px!important}
 </style>
 </head>
 <body>

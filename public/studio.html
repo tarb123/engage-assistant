@@ -1188,6 +1188,29 @@ label.f.ed-sub span{text-transform:none;letter-spacing:0;font-weight:500}
 #wzNext,#wzNext.go{background:#0a66c2!important;border-color:#0a66c2!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(10,102,194,.8)!important}
 #wzNext:hover{background:#0958a8!important}
 #wzNext *{color:#fff!important}
+
+/* Step 7 buttons: no background, icon + text in colour */
+#fAdd,#fNow,#fAdd:hover,#fNow:hover{background:transparent!important;box-shadow:none!important;border:1px solid var(--line)!important}
+#fAdd,#fAdd i,#fAdd:hover,#fAdd:hover i{color:#16a34a!important}
+#fNow,#fNow i,#fNow:hover,#fNow:hover i{color:#0a66c2!important}
+#fAdd:hover{border-color:#16a34a!important}
+#fNow:hover{border-color:#0a66c2!important}
+#fAdd i,#fNow i{opacity:1!important;font-size:17px!important}
+@media (prefers-color-scheme:dark){
+  #fAdd,#fAdd i,#fAdd:hover,#fAdd:hover i{color:#4ade80!important}
+  #fNow,#fNow i,#fNow:hover,#fNow:hover i{color:#7fb2ff!important}
+  #fAdd,#fNow{border-color:#3a4451!important}
+  #fAdd:hover{border-color:#4ade80!important}
+  #fNow:hover{border-color:#7fb2ff!important}
+}
+/* Recommended chips: icon always visible, also when selected */
+.sty .e,.sty .e .fi{color:currentColor!important;opacity:1!important}
+.sty{color:var(--ink)!important}
+.sty[aria-pressed=true]{background:#e8f1fb!important;border-color:#0a66c2!important;color:#0a66c2!important}
+@media (prefers-color-scheme:dark){
+  .sty{background:#262e38!important;border-color:#3a4451!important;color:#f1f4f7!important}
+  .sty[aria-pressed=true]{background:#24345a!important;border-color:#7fb2ff!important;color:#cfe0ff!important}
+}
 </style>
 </head>
 <body>

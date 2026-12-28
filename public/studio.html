@@ -982,6 +982,35 @@ body.navmini .sidefoot{display:none}
   html body #v-ai .notice.info,html body .notice.info{background:#132235!important;color:#cfe0ff!important;border:1px solid #244066!important}
   html body #v-ai .btn.ghost{background:#1b2330!important;border-color:#2c3a4d!important;color:#e6edf3!important}
 }
+
+/* AI writer: tighter, readable */
+#v-ai{font-size:13px}
+#v-ai .top{margin-bottom:10px!important}
+#v-ai .top h1{font-size:20px!important;margin:0!important}
+#v-ai .ai-grid{max-width:980px}
+#v-ai .card{padding:12px 14px!important;border-radius:14px!important}
+#v-ai .ai-state{font-size:14px!important}
+#v-ai .hint{font-size:12.5px!important;font-weight:500}
+#v-ai .ai-run{font-size:12px!important;font-weight:500}
+#v-ai .how{gap:0!important}
+#v-ai .how li{padding:5px 0!important;align-items:center}
+#v-ai .how li:not(:last-child):after{top:34px!important}
+#v-ai .how b{font-size:13px!important;font-weight:600!important}
+#v-ai .how small{font-size:12px!important;font-weight:500}
+#v-ai .step{padding-bottom:6px!important;margin-bottom:6px!important}
+#v-ai .step h2{font-size:14px!important;font-weight:650}
+#v-ai label.f{font-size:12.5px!important;font-weight:600;margin:8px 0 4px!important}
+#v-ai input.t{height:34px!important;font-size:13px!important;font-weight:500}
+#v-ai textarea.t{height:52px!important;font-size:13px!important;font-weight:500}
+#v-ai .ai-check{margin:8px 0 0!important}
+#v-ai .toolbar{margin-top:10px!important}
+#v-ai .toolbar .btn{height:32px!important;padding:0 14px!important}
+@media (prefers-color-scheme:dark){
+  #v-ai .hint{color:#c9d3dd!important}
+  #v-ai .how b{color:#f2f5f8!important}
+  #v-ai .how small{color:#c2ccd6!important}
+  #v-ai .step h2,#v-ai .top h1,#v-ai .ai-check b{color:#f2f5f8!important}
+}
 </style>
 </head>
 <body>
@@ -1194,7 +1223,7 @@ body.navmini .sidefoot{display:none}
 
     <!-- AI WRITER -->
     <section class="view" id="v-ai">
-      <div class="top"><div><h1>AI writer</h1><p>Let AI write your LinkedIn posts. You only check them and press Approve.</p></div></div>
+      <div class="top"><div><h1>AI writer</h1></div></div>
       <div class="ai-grid">
         <div>
           <div class="card ai-status">
@@ -1203,27 +1232,27 @@ body.navmini .sidefoot{display:none}
               <button class="sw" id="aiSw" role="switch" aria-checked="false" aria-label="AI writer on or off" type="button"></button>
             </div>
             <div class="notice warn" id="aiMissing" hidden>The AI writer is not set up on the server yet. Ask the app owner to add the AI keys.</div>
-            <div class="ai-wait" id="aiWait" hidden><span><b id="aiWaitN">0</b> AI post(s) waiting for your OK</span><button class="btn sm green" data-go="queue" type="button">Review now →</button></div>
+            <div class="ai-wait" id="aiWait" hidden><span><b id="aiWaitN">0</b> waiting for your OK</span><button class="btn sm green" data-go="queue" type="button">Review →</button></div>
           </div>
           <div class="card">
-            <div class="step"><span class="n">?</span><h2>How it works</h2><small>3 simple steps</small></div>
+            <div class="step"><span class="n">?</span><h2>How it works</h2></div>
             <ol class="how off" id="aiFlow">
-              <li><span class="hi">✍️</span><div><b>1 · 7:00 AM · AI writes a post</b><small>About your industry and role (from the form), with a matching picture. It keeps about 2 posts ready.</small></div></li>
-              <li><span class="hi">✅</span><div><b>2 · You check it</b><small>The post waits in <a href="#queue" data-go="queue">Schedule</a> under "AI posts waiting for your OK". Press Approve, Edit or Remove.</small></div></li>
-              <li><span class="hi lk">in</span><div><b>3 · 9:00 AM · It goes on LinkedIn</b><small>Only approved posts, only on your <a href="#settings" data-go="settings">auto-posting days</a>: <b id="aiDays" style="display:inline">—</b>.</small></div></li>
+              <li><span class="hi">✍️</span><div><b>7:00 AM · AI writes a post</b><small>Keeps 2 posts ready.</small></div></li>
+              <li><span class="hi">✅</span><div><b>You approve it</b><small>In <a href="#queue" data-go="queue">Schedule</a>.</small></div></li>
+              <li><span class="hi lk">in</span><div><b>9:00 AM · It goes on LinkedIn</b><small>On <a href="#settings" data-go="settings"><b id="aiDays" style="display:inline">—</b></a>.</small></div></li>
             </ol>
           </div>
         </div>
         <div class="card">
-          <div class="step"><span class="n">✎</span><h2>What should the AI write about?</h2><small>Saved for your account</small></div>
+          <div class="step"><span class="n">✎</span><h2>What should the AI write about?</h2></div>
           <label class="f" for="aiInd">Your industry</label>
           <input class="t" id="aiInd" maxlength="60" placeholder="e.g. HR consulting">
           <label class="f" for="aiRole">Your role</label>
           <input class="t" id="aiRole" maxlength="60" placeholder="e.g. Recruitment consultant">
-          <label class="f" for="aiAbout">Topics you like <span>(optional)</span></label>
-          <textarea class="t" id="aiAbout" maxlength="300" placeholder="e.g. hiring tips for small businesses in Pakistan and the Gulf, CV advice for fresh graduates"></textarea>
-          <label class="row ai-check" for="aiReview"><input type="checkbox" id="aiReview" checked><span><b>Ask me before posting</b> (recommended)<br><small>Every AI post waits for your Approve. Untick to post them automatically.</small></span></label>
-          <div class="notice info">The AI writes tips, views and questions. It never invents results, clients or stories, but always read a post before approving it.</div>
+          <label class="f" for="aiAbout">Topics <span>(optional)</span></label>
+          <textarea class="t" id="aiAbout" maxlength="300" placeholder="e.g. hiring tips, CV advice"></textarea>
+          <label class="row ai-check" for="aiReview"><input type="checkbox" id="aiReview" checked><span><b>Ask me before posting</b></span></label>
+          
           <div class="toolbar"><button class="btn" id="aiSave" type="button">Save</button><button class="btn ghost" id="aiNow" type="button">✨ Write one now</button></div>
           <div class="prog" id="aiProg" hidden>
             <div class="ps" data-s="1">Writing your post<span class="typing"><b></b><b></b><b></b></span></div>
@@ -2266,16 +2295,16 @@ function renderAi() {
   const n = ((DATA && DATA.items) || []).filter((x) => x.status === 'review').length;
   $('aiCount').hidden = !n; $('aiCount').textContent = n;
   $('aiState').textContent = AI.on ? 'AI writer is ON' : 'AI writer is OFF'; $('aiState').classList.toggle('on', !!AI.on);
-  $('aiNote').textContent = AI.on ? 'Next post: tomorrow at 7:00 AM, if fewer than 2 are ready.' : 'Switch it on and the AI starts writing posts for you.';
+  $('aiNote').textContent = AI.on ? 'Next run: tomorrow, 7:00 AM' : 'Switch it on and the AI starts writing posts for you.';
   $('aiWait').hidden = !n; $('aiWaitN').textContent = n;
   (() => {
     const r = DATA && DATA.aiRun, g = DATA && DATA.aiLast, el = $('aiRunLine');
     const when = (iso) => { const d = new Date(iso), t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), today = d.toDateString() === new Date().toDateString(); return (today ? 'Today' : d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })) + ', ' + t; };
     let cls = 'mute', txt;
     if (r) {
-      if (r.r === 'made') { cls = 'ok'; txt = `Last automatic run: ${when(r.at)} · wrote 1 new post for you`; }
-      else if (r.r === 'full') { cls = 'ok'; txt = `Last automatic run: ${when(r.at)} · 2 posts were already ready, so nothing new was needed`; }
-      else { cls = 'bad'; txt = `Last automatic run: ${when(r.at)} · could not write a post (${r.err || 'error'}). It tries again tomorrow.`; }
+      if (r.r === 'made') { cls = 'ok'; txt = `Last run ${when(r.at)} · wrote 1 post`; }
+      else if (r.r === 'full') { cls = 'ok'; txt = `Last run ${when(r.at)} · 2 posts already ready`; }
+      else { cls = 'bad'; txt = `Last run ${when(r.at)} · failed (${r.err || 'error'}), retries tomorrow`; }
       if (g && g.at && new Date(g.at) > new Date(r.at) + 0 && new Date(g.at).getTime() - new Date(r.at).getTime() > 3600e3) { cls = 'bad'; txt = `Last automatic run: ${when(g.at)} · your account was not included. It is fixed now and runs tomorrow at 7:00 AM.`; }
     } else if (g && g.at) { cls = 'bad'; txt = `Last automatic run: ${when(g.at)} · your account was not included yet. It is fixed now and runs tomorrow at 7:00 AM.`; }
     else txt = 'No automatic run recorded yet. The first one is tomorrow at 7:00 AM.';

@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Engagement Assistant Helper",
+  "version": "2.4.0",
+  "description": "Companion for Engagement Assistant: finds like-minded LinkedIn posts and types the comments you approve into LinkedIn.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://engagement-assistant.vercel.app/*",
+        "https://engage-assistant-tarb.vercel.app/*"
+      ],
+      "js": [
+        "app-bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": [
+        "li-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": [
+        "linkedin-fill.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.linkedin.com/search/results/content/*"
+      ],
+      "js": [
+        "score.js",
+        "linkedin-find.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://lnkd.in/*",
+    "https://www.linkedin.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "bg.js"
+    ]
+  }
+}

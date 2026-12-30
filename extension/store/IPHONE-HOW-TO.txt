@@ -1,0 +1,27 @@
+ENGAGEMENT ASSISTANT HELPER - IPHONE (SAFARI)
+============================================
+
+Ready here:  the folder "safari-source" (same helper code, set up for Safari).
+
+WHAT YOU NEED (Apple's rules, no way around them)
+- A Mac with Xcode (free from the Mac App Store). Windows cannot build iPhone apps.
+  No Mac? You can rent a cloud Mac by the hour (for example MacinCloud).
+- An Apple Developer account: $99 per year (developer.apple.com/programs).
+- Apple's review: TestFlight beta about 1 day; App Store usually a few days.
+
+A. BUILD IT (on the Mac)
+1. Copy the "safari-source" folder to the Mac.
+2. Open Terminal and run (one line):
+   xcrun safari-web-extension-converter safari-source --ios-only --app-name "Engagement Assistant Helper" --bundle-identifier com.engagementassistant.helper
+3. Xcode opens. Click the project > Signing & Capabilities > choose your Team
+   (for both the app and the extension).
+4. Plug in an iPhone and press Run to test it.
+5. To share: Product > Archive > Distribute App > TestFlight (or App Store).
+
+B. USE IT ON AN IPHONE (every tester)
+1. Install "Engagement Assistant Helper" from TestFlight or the App Store.
+2. Settings > Apps > Safari > Extensions > Engagement Assistant Helper > turn it on,
+   and set linkedin.com and the Engagement Assistant site to "Allow".
+3. In Safari, open https://engage-assistant-tarb.vercel.app  -> shows "Auto-comment on".
+4. Tap Send, then Yes. LinkedIn opens in Safari with the comment written. Tap Post.
+   (It cannot fill the LinkedIn app, only LinkedIn in Safari.)

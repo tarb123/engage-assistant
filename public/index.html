@@ -1531,6 +1531,18 @@ html body .cm-rows:not(:has(> .cm-row.open:only-child)) .cm-more{padding:4px 12p
 /* no big white panel behind lists */
 html body .cm-wrap,html[data-theme] body .cm-wrap{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0 0!important}
 @media (prefers-color-scheme:dark){html body .cm-wrap{background:transparent!important;border:0!important}}
+
+/* Setup page in dark mode: same slate colours as the rest */
+:root[data-theme=dark] .side{background:var(--card)!important;border-color:var(--line)!important}
+:root[data-theme=dark] .side .sm{color:var(--mute)}
+html[data-theme=dark] #setup .kicker,html[data-theme=dark] #setup .preview b,html[data-theme=dark] #setup .lbl svg,html[data-theme=dark] #setup .tag{color:#7db5ff!important}
+html[data-theme=dark] #setup .stepl div.on i,html[data-theme=dark] #setup .stepl div.done i{background:#0a66c2!important;border-color:#0a66c2!important;color:#fff!important}
+:root[data-theme=dark] .stepl div.on,:root[data-theme=dark] .preview,:root[data-theme=dark] .stepl i{background:var(--soft)!important;border-color:var(--line)!important;box-shadow:none}
+:root[data-theme=dark] .stepl div:not(.on):not(.done){color:var(--mute)}
+:root[data-theme=dark] .stepl div:not(:last-child)::before{background:var(--line)}
+:root[data-theme=dark] .pill:not([aria-pressed=true]){background:var(--soft)!important;border-color:var(--line)!important;color:var(--ink)!important}
+/* Setup steps on a phone: the open step gets the room, the others are only numbers */
+@media (max-width:860px){.stepl{align-items:center}.stepl div{flex:none}.stepl div.on{flex:1 1 0}.stepl div:not(:last-child)::before{display:none}}
 </style>
 </head>
 <body>
@@ -2730,8 +2742,9 @@ const greet = () => { greetLine(); $('hello').textContent = `${MIN_MATCH}% match
 
 const applyTheme = () => {
   let t = ''; try { t = localStorage.getItem('ea-theme') || ''; } catch (e) {}
-  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
   const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  // Always say which one is on, so a dark phone gets the same colours as the Dark button
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('theme').innerHTML = dark ? ICON.sun : ICON.moon;
 };
 $('theme').addEventListener('click', () => {
@@ -2740,6 +2753,7 @@ $('theme').addEventListener('click', () => {
   applyTheme();
 });
 applyTheme();
+{ const m = matchMedia('(prefers-color-scheme: dark)'); if (m.addEventListener) m.addEventListener('change', applyTheme); }
 greet();
 document.addEventListener('click', async (e) => {
   const t = e.target.closest('#liConnect,#liDisconnect'); if (!t) return;
